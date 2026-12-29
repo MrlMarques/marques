@@ -1,4 +1,4 @@
-const CACHE = "marques-v4";
+const CACHE = "marques-v5";
 const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
