@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Marques — Assistente MRL Marques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --panel:#0c0c0c; --panel2:#111110; --line:#2a2410; --line2:#3d340f;
+    --gold:#ffc400; --gold2:#ffe27a; --gold-dim:#9a7b12; --text:#f5f0dc; --muted:#a99f7d; --faint:#6f674c;
+    --ok:#7ee08a; --danger:#ff7a6b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+  body{
+    font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    min-height:100dvh; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background:
+      radial-gradient(720px 520px at 50% 34%, rgba(255,196,0,.10), rgba(255,196,0,0) 62%),
+      radial-gradient(900px 700px at 85% -10%, rgba(255,196,0,.05), rgba(0,0,0,0) 60%),
+      var(--bg);
+  }
+  /* circuit traces, subtle */
+  .circuits{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;opacity:.5;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 18px 34px}
+
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;animation:rise .6s ease both}
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .hexmark{width:52px;height:52px;flex:0 0 auto}
+  .brand h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:.22em;font-weight:800;line-height:1}
+  .brand h1 span{color:var(--gold)}
+  .brand .sub{margin-top:6px;font-size:11px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
+  .brand .phrase{margin-top:4px;font-size:12px;color:var(--gold2);letter-spacing:.04em}
+  .head-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .btn{
+    border:1px solid var(--line2);background:rgba(17,17,16,.85);color:var(--text);
+    padding:11px 18px;border-radius:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    transition:border-color .2s,background .2s,color .2s,transform .15s;
+  }
+  .btn:hover{border-color:var(--gold-dim)}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--gold);border-color:var(--gold);color:#141000}
+  .btn.primary:hover{background:var(--gold2)}
+  .btn.on{border-color:var(--gold);color:var(--gold)}
+  .btn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--faint);margin-right:8px;vertical-align:1px}
+  .btn .dot.ok{background:var(--ok);box-shadow:0 0 8px rgba(126,224,138,.8)}
+
+  .stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:22px;margin-top:18px;align-items:start}
+  .core-box{position:relative;animation:rise .7s .08s ease both}
+  canvas#core{display:block;width:min(100%,620px);height:auto;aspect-ratio:1/1;margin:0 auto}
+  .status-row{display:flex;justify-content:center;margin-top:-8px}
+  .status{
+    display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:999px;
+    padding:9px 18px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);
+    background:rgba(10,10,9,.8)
+  }
+  .status i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:blink 1.6s ease-in-out infinite}
+  .status[data-state="listening"] i{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+  .status[data-state="thinking"] i{animation-duration:.5s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .panel{
+    border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(20,19,15,.92),rgba(10,10,9,.94));
+    padding:18px;animation:rise .7s .16s ease both
+  }
+  .panel + .panel{margin-top:16px}
+  .panel h2{margin:0 0 12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .bubble{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.35)}
+  .bubble + .bubble{margin-top:10px}
+  .bubble .who{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .bubble.you .who{color:var(--muted)}
+  .bubble.marques{border-color:var(--line2)}
+  .bubble.marques .who{color:var(--gold)}
+  .bubble p{margin:0;font-size:15px;line-height:1.55;word-wrap:break-word}
+  .bubble p.empty{color:var(--faint)}
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .controls .btn{flex:1 1 auto}
+  form.ask{display:flex;gap:10px;margin-top:12px}
+  form.ask input{
+    flex:1;min-width:0;background:#080807;border:1px solid var(--line2);border-radius:10px;color:var(--text);
+    padding:12px 14px;font-family:inherit;font-size:16px;min-height:48px;outline:none
+  }
+  form.ask input:focus{border-color:var(--gold)}
+  form.ask input::placeholder{color:var(--faint)}
+  .hint{margin-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+  .hint b{color:var(--gold2);font-weight:500}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--muted);border-radius:999px;
+    padding:9px 14px;font-size:12.5px;min-height:40px;transition:border-color .2s,color .2s
+  }
+  .chip:hover{border-color:var(--gold-dim);color:var(--gold2)}
+
+  .systems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sys{
+    display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;min-height:48px;
+    background:rgba(0,0,0,.3);transition:border-color .2s
+  }
+  .sys:hover{border-color:var(--gold-dim)}
+  .sys svg{flex:0 0 auto}
+  .sys small{display:block;color:var(--faint);font-size:10.5px;margin-top:2px;letter-spacing:.06em}
+
+  /* brain config */
+  .brain{display:none;animation:none;margin-top:16px}
+  .brain.open{display:block}
+  .brain p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 12px}
+  .brain p b{color:var(--gold2);font-weight:500}
+  .brain form{display:flex;gap:10px;flex-wrap:wrap}
+  .brain input{
+    flex:1 1 220px;min-width:0;background:#080807;border:1px solid var(--line2);border-radius:10px;color:var(--text);
+    padding:12px 14px;font-family:inherit;font-size:16px;min-height:48px;outline:none
+  }
+  .brain input:focus{border-color:var(--gold)}
+  .brain .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+  .brain .msg{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .brain .msg.ok{color:var(--ok)}
+  .brain .msg.err{color:var(--danger)}
+  .brain .state-box{
+    border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:0 0 14px;
+    font-size:13.5px;line-height:1.6;background:rgba(0,0,0,.35);color:var(--gold2)
+  }
+  .brain .state-box.ok{border-color:rgba(126,224,138,.55);color:var(--ok)}
+  .brain .state-box.warn{border-color:rgba(255,196,0,.55)}
+  .voice-alert{
+    display:none;max-width:620px;margin:12px auto 0;border:1px solid rgba(255,122,107,.6);
+    border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.6;color:#ffb4a8;
+    background:rgba(60,12,8,.45);text-align:center
+  }
+  .voice-alert.show{display:block}
+  .voice-alert.info{border-color:rgba(126,224,138,.55);color:var(--ok);background:rgba(10,40,16,.4)}
+  .link{color:var(--gold2)}
+  .brain .voice-box{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .brain .voice-box h3{margin:0 0 8px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .brain select{
+    flex:1 1 220px;min-width:0;background:#080807;border:1px solid var(--line2);border-radius:10px;color:var(--text);
+    padding:12px 14px;font-family:inherit;font-size:16px;min-height:48px;outline:none;max-width:100%
+  }
+  .brain select:focus{border-color:var(--gold)}
+
+  footer{margin-top:26px;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);animation:rise .7s .24s ease both}
+  footer span{color:var(--gold-dim)}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition:none !important}
+  }
+  @media (max-width:860px){
+    .stage{grid-template-columns:1fr;gap:14px}
+    canvas#core{width:min(74vw,290px)}
+    .wrap{padding:16px 14px 30px}
+    .head-actions{width:100%}
+    .head-actions .btn{flex:1}
+    .hexmark{width:44px;height:44px}
+    .brand .phrase{font-size:11px}
+    .panel{padding:14px}
+    .bubble{padding:10px 12px}
+    .bubble p{font-size:14px}
+    .stage{margin-top:10px}
+  }
+  @media (max-width:420px){
+    .systems{grid-template-columns:1fr}
+    .controls .btn{flex:1 1 42%}
+  }
+</style>
+</head>
+<body>
+
+<svg class="circuits" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 800">
+  <g fill="none" stroke="#ffc400" stroke-opacity=".10" stroke-width="1.5">
+    <path d="M0 120 H180 L240 180 H420"/><path d="M1200 90 H1020 L960 150 H760"/>
+    <path d="M0 640 H150 L220 570 H380"/><path d="M1200 690 H1040 L970 620 H800"/>
+    <path d="M90 0 V140 L150 200 V330"/><path d="M1110 0 V120 L1050 180 V310"/>
+    <path d="M60 800 V660 L120 600"/><path d="M1140 800 V650 L1080 590"/>
+  </g>
+  <g fill="#ffc400" fill-opacity=".22">
+    <circle cx="420" cy="180" r="4"/><circle cx="760" cy="150" r="4"/><circle cx="380" cy="570" r="4"/>
+    <circle cx="800" cy="620" r="4"/><circle cx="150" cy="330" r="4"/><circle cx="1050" cy="310" r="4"/>
+    <circle cx="180" cy="120" r="3"/><circle cx="1020" cy="90" r="3"/><circle cx="150" cy="640" r="3"/><circle cx="1040" cy="690" r="3"/>
+  </g>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg class="hexmark" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="#ffc400" stroke-width="4"/>
+        <polygon points="50,20 76,35 76,65 50,80 24,65 24,35" fill="none" stroke="#ffc400" stroke-opacity=".45" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="9" fill="#ffc400"/>
+        <circle cx="50" cy="4" r="4" fill="#ffc400"/><circle cx="90" cy="73" r="4" fill="#ffc400"/><circle cx="10" cy="73" r="4" fill="#ffc400"/>
+      </svg>
+      <div>
+        <h1>MAR<span>QUES</span></h1>
+        <div class="sub">Assistente · MRL Marques</div>
+        <div class="phrase">Sistemas sob medida para a sua empresa</div>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="btn" id="brainBtn" type="button" aria-expanded="false"><span class="dot" id="brainDot"></span>Cérebro</button>
+      <button class="btn primary" id="activateBtn" type="button">Ativar</button>
+    </div>
+  </header>
+
+  <section class="panel brain" id="brainPanel" aria-label="Configuração do cérebro">
+    <h2>Cérebro — chave do Gemini</h2>
+    <div class="state-box warn" id="brainStateBox" role="status">Sem chave — usando a voz do aparelho (feminina no iPhone). Cole sua chave gratuita do Gemini para a voz masculina.</div>
+    <p>Cole a sua chave gratuita do Gemini para o Marques responder perguntas abertas e falar com <b>voz masculina</b>. A chave fica <b>só neste aparelho</b>, nunca sai daqui além de falar com o Google. Sem chave, ele já abre seus sistemas, fala as horas e a data — mas com a voz do aparelho.</p>
+    <form id="brainForm">
+      <input id="keyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole a chave do Gemini aqui" aria-label="Chave do Gemini" />
+      <button class="btn primary" type="submit">Salvar</button>
+    </form>
+    <div class="row">
+      <button class="btn" id="removeKeyBtn" type="button">Remover chave</button>
+      <span class="msg" id="brainMsg" role="status"></span>
+    </div>
+    <p style="margin-top:12px">Ainda não tem chave? Crie grátis no <a class="link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</p>
+    <div class="voice-box">
+      <h3>Voz do Marques</h3>
+      <p>Com a chave do Gemini conectada, a voz fica <b>masculina de verdade</b> (voz grave Charon, do Gemini). Sem chave, o Marques usa a voz do aparelho — <b>feminina no iPhone</b>. O botão <b>Testar voz</b> testa exatamente o caminho que será usado e mostra na tela qual foi. Voz do aparelho (só sem chave):</p>
+      <form id="voiceForm">
+        <select id="voiceSelect" aria-label="Voz do aparelho"></select>
+        <button class="btn" id="testVoiceBtn" type="button">Testar voz</button>
+      </form>
+      <div class="row"><span class="msg" id="voiceMsg" role="status"></span></div>
+    </div>
+  </section>
+
+  <main class="stage">
+    <section class="core-box" aria-label="Núcleo do Marques">
+      <canvas id="core" width="640" height="640" aria-hidden="true"></canvas>
+      <div class="status-row">
+        <div class="status" id="status" data-state="idle" aria-live="polite"><i></i><span id="statusText">Em espera</span></div>
+      </div>
+      <div class="voice-alert" id="voiceAlert" role="alert" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <div class="panel" aria-label="Conversa">
+        <h2>Conversa</h2>
+        <div class="bubble you">
+          <div class="who">Você</div>
+          <p id="youText" class="empty">Toque em Ativar e fale, ou escreva abaixo.</p>
+        </div>
+        <div class="bubble marques">
+          <div class="who">Marques</div>
+          <p id="marquesText" class="empty">Aguardando ativação.</p>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="micBtn" type="button">🎙 Ouvir</button>
+          <button class="btn" id="stopBtn" type="button">Parar</button>
+        </div>
+
+        <form class="ask" id="askForm">
+          <input id="askInput" type="text" autocomplete="off" autocapitalize="sentences"
+                 placeholder="Escreva: Marques, abre os orçamentos" aria-label="Escrever comando ou pergunta" />
+          <button class="btn primary" type="submit">Enviar</button>
+        </form>
+        <p class="hint" id="voiceHint">Diga <b>“Marques, abre o catálogo”</b>, <b>“que horas são?”</b> ou faça uma pergunta aberta com o cérebro conectado.</p>
+      </div>
+
+      <div class="panel" aria-label="Comandos de exemplo">
+        <h2>Experimente</h2>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="panel" aria-label="Sistemas MRL Marques">
+        <h2>Sistemas</h2>
+        <div class="systems" id="systems"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>MRL Marques <span>◆</span> Marques v0.1 — protótipo</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- dados ---------- */
+  var SYSTEMS = [
+    {id:"orcamentos",   name:"Orçamentos",       desc:"mrl-orcamentos",      url:"https://mrlmarques.github.io/mrl-orcamentos/",       keys:["orcamento","orcamentos"]},
+    {id:"agenda",       name:"Agenda do salão",  desc:"Espaço Luxo & Charme",url:"https://mrlmarques.github.io/agenda-salao/",        keys:["agenda","salao"]},
+    {id:"gerenciamento",name:"Gerenciamento",    desc:"clientes · pedidos",  url:"https://mrlmarques.github.io/sistema-gerenciamento/",keys:["gerenciamento","vendas","estoque"]},
+    {id:"catalogo",     name:"Catálogo",         desc:"catálogo online",     url:"https://mrlmarques.github.io/mrl-catalogo/",         keys:["catalogo"]},
+    {id:"cardapio",     name:"Cardápio",         desc:"cardápio online",     url:"https://mrlmarques.github.io/mrl-cardapio/",         keys:["cardapio"]},
+    {id:"ponto",        name:"Controle de ponto",desc:"jornada da equipe",   url:"https://mrlmarques.github.io/mrl-ponto/",            keys:["ponto"]},
+    {id:"equipe",       name:"Painel da equipe", desc:"equipe multi-IA",     url:"https://mrlmarques.github.io/mrl-equipe-ia/",        keys:["equipe","painel"]},
+    {id:"pessoal",      name:"Página pessoal",   desc:"mrlmarques.is-a.dev", url:"https://mrlmarques.is-a.dev/",                       keys:["pagina pessoal","site pessoal","minha pagina"]},
+    {id:"whatsapp",     name:"WhatsApp",         desc:"(12) 99142-1077",     url:"https://wa.me/5512991421077",                        keys:["whatsapp","zap"]},
+    {id:"github",       name:"GitHub",           desc:"MrlMarques",          url:"https://github.com/MrlMarques",                      keys:["github"]}
+  ];
+  var EXAMPLES = [
+    "Que horas são?","Que dia é hoje?","Quem é você?",
+    "Marques, abre os orçamentos","Abre a agenda do salão",
+    "Abre o painel da equipe","Abre o WhatsApp","O que você sabe fazer?"
+  ];
+  var KEY_STORE = "mrl-marques-gemini-key";
+  var VOICE_STORE = "mrl-marques-voice-name";
+  var MODEL = "gemini-2.5-flash-lite";
+  var TTS_MODEL = "gemini-2.5-flash-preview-tts";
+  var TTS_VOICE = "Charon"; /* voz masculina grave do Gemini */
+
+  /* ---------- elementos ---------- */
+  function $(id){ return document.getElementById(id); }
+  var statusEl=$("status"), statusText=$("statusText"),
+      youText=$("youText"), marquesText=$("marquesText"),
+      micBtn=$("micBtn"), stopBtn=$("stopBtn"), activateBtn=$("activateBtn"),
+      brainBtn=$("brainBtn"), brainPanel=$("brainPanel"), brainDot=$("brainDot"),
+      brainMsg=$("brainMsg"), keyInput=$("keyInput"), voiceHint=$("voiceHint"),
+      voiceSelect=$("voiceSelect"), voiceMsg=$("voiceMsg"),
+      brainStateBox=$("brainStateBox"), voiceAlert=$("voiceAlert");
+
+  /* ---------- estado ---------- */
+  var state = "idle";            // idle | listening | thinking | speaking
+  var activated = false;
+  var history = [];              // conversa curta p/ Gemini
+  var recognition = null, recognizing = false, wantListen = false;
+  var speakSeq = 0;
+  var memoryKey = "";            // cópia da chave nesta sessão (se o armazenamento falhar)
+  var keyPersisted = true;       // a chave conseguiu ficar salva neste aparelho?
+
+  var STATE_LABEL = {idle:"Em espera", listening:"Ouvindo…", thinking:"Pensando…", speaking:"Falando…"};
+
+  function setState(s){
+    state = s;
+    statusEl.setAttribute("data-state", s);
+    statusText.textContent = STATE_LABEL[s] || s;
+    micBtn.classList.toggle("on", s==="listening");
+    micBtn.textContent = s==="listening" ? "■ Ouvindo" : "🎙 Ouvir";
+  }
+  function showYou(t){ youText.textContent = t; youText.classList.remove("empty"); }
+  function showMarques(t){ marquesText.textContent = t; marquesText.classList.remove("empty"); }
+  /* aviso visível sobre qual voz foi usada / erro da voz do Gemini */
+  function showVoiceNotice(text, isError){
+    if (voiceAlert){
+      voiceAlert.textContent = text;
+      voiceAlert.className = "voice-alert show" + (isError ? "" : " info");
+    }
+    if (voiceMsg){
+      voiceMsg.textContent = text;
+      voiceMsg.className = "msg " + (isError ? "err" : "ok");
+    }
+  }
+  function clearVoiceNotice(){
+    if (voiceAlert){ voiceAlert.textContent = ""; voiceAlert.className = "voice-alert"; }
+  }
+
+  /* ---------- voz: falar (masculina brasileira) ---------- */
+  var ptVoice = null;
+  var ptVoiceIsMale = false;
+  /* nomes masculinos conhecidos nas vozes pt-BR (Windows, Apple, Google) */
+  var MALE_VOICE_NAMES = ["daniel","felipe","ricardo","antonio","carlos","jorge","paulo",
+    "joaquim","fernando","rafael","bruno","thiago","lucas","gabriel","eduardo","marcelo",
+    "andre","rodrigo","leonardo","gustavo","henrique","vinicius","matheus","pedro","joao",
+    "miguel","arthur","davi","samuel","caio","otavio","heitor","bernardo","lorenzo","masculino","male"];
+  /* nomes femininos conhecidos — evitar */
+  var FEMALE_VOICE_NAMES = ["luciana","maria","francisca","camila","fernanda","vitoria",
+    "ana","beatriz","juliana","mariana","patricia","aline","carla","renata","tatiana",
+    "vanessa","joana","ines","catarina","feminino","female"];
+  function voiceNameHas(voice, names){
+    var n = " " + norm(voice.name || "") + " ";
+    for (var i = 0; i < names.length; i++){
+      if (n.indexOf(" " + names[i] + " ") !== -1 || n.indexOf(" " + names[i] + "-") !== -1) return true;
+    }
+    return false;
+  }
+  function savedVoiceName(){
+    try{ return localStorage.getItem(VOICE_STORE) || ""; }catch(e){ return ""; }
+  }
+  function ptVoices(){
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    var br = vs.filter(function(v){ return /^pt[-_]BR/i.test(v.lang); });
+    return br.length ? br : vs.filter(function(v){ return /^pt/i.test(v.lang); });
+  }
+  function pickVoice(){
+    try{
+      var candidates = ptVoices();
+      if (!candidates.length){
+        /* lista ainda vazia (carrega depois) ou sem voz pt: mantém e espera */
+        if (window.speechSynthesis && speechSynthesis.getVoices().length){
+          ptVoice = null; ptVoiceIsMale = false;
+        }
+        return;
+      }
+      /* escolha manual do Murilo manda */
+      var saved = savedVoiceName();
+      var chosen = null;
+      if (saved){
+        for (var i = 0; i < candidates.length; i++){
+          if (candidates[i].name === saved){ chosen = candidates[i]; break; }
+        }
+      }
+      if (!chosen){
+        var scored = candidates.map(function(v){
+          var score = /^pt[-_]BR/i.test(v.lang) ? 10 : 0;
+          if (voiceNameHas(v, MALE_VOICE_NAMES)) score += 100;
+          if (voiceNameHas(v, FEMALE_VOICE_NAMES)) score -= 100;
+          if (v.localService) score += 1;
+          return {voice:v, score:score};
+        }).sort(function(a, b){ return b.score - a.score; });
+        chosen = scored[0].voice;
+      }
+      ptVoice = chosen;
+      ptVoiceIsMale = voiceNameHas(ptVoice, MALE_VOICE_NAMES)
+                      && !voiceNameHas(ptVoice, FEMALE_VOICE_NAMES);
+    }catch(e){}
+  }
+  function refreshVoiceSelect(){
+    if (!voiceSelect) return;
+    var candidates = ptVoices();
+    var saved = savedVoiceName();
+    voiceSelect.innerHTML = "";
+    if (!candidates.length){
+      var o0 = document.createElement("option");
+      o0.value = ""; o0.textContent = "Nenhuma voz pt-BR encontrada neste aparelho";
+      voiceSelect.appendChild(o0);
+      voiceSelect.disabled = true;
+      return;
+    }
+    voiceSelect.disabled = false;
+    candidates.forEach(function(v){
+      var o = document.createElement("option");
+      o.value = v.name;
+      var tag = voiceNameHas(v, MALE_VOICE_NAMES) ? " · masculina"
+              : voiceNameHas(v, FEMALE_VOICE_NAMES) ? " · feminina" : "";
+      o.textContent = v.name + " (" + v.lang + ")" + tag;
+      voiceSelect.appendChild(o);
+    });
+    pickVoice();
+    voiceSelect.value = saved && candidates.some(function(v){ return v.name === saved; })
+      ? saved : (ptVoice ? ptVoice.name : candidates[0].name);
+    if (voiceMsg && !(voiceAlert && voiceAlert.classList.contains("show"))){
+      voiceMsg.textContent = getKey()
+        ? "Chave conectada ✓ — voz masculina do Gemini ativa."
+        : "Sem chave — usando a voz do aparelho (feminina no iPhone). Cole sua chave gratuita do Gemini para a voz masculina.";
+      voiceMsg.className = "msg" + (getKey() ? " ok" : "");
+    }
+  }
+  if ("speechSynthesis" in window){
+    pickVoice();
+    refreshVoiceSelect();
+    /* as vozes costumam carregar depois: só fecha a escolha quando chegarem */
+    speechSynthesis.addEventListener("voiceschanged", function(){
+      pickVoice(); refreshVoiceSelect();
+    });
+  } else if (voiceSelect){
+    voiceSelect.innerHTML = "<option>Este navegador não tem vozes</option>";
+    voiceSelect.disabled = true;
+  }
+  if (voiceSelect){
+    voiceSelect.addEventListener("change", function(){
+      try{ localStorage.setItem(VOICE_STORE, voiceSelect.value); }catch(e){}
+      pickVoice();
+      if (voiceMsg) voiceMsg.textContent = "Voz do aparelho salva: " + voiceSelect.value + ". Toque em Testar voz.";
+    });
+  }
+
+  /* ---------- áudio do TTS do Gemini (voz masculina Charon) ---------- */
+  var audioCtx = null, audioSource = null;
+  function ensureAudio(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }catch(e){ return null; }
+  }
+  function stopAudio(){
+    if (audioSource){
+      try{ audioSource.onended = null; audioSource.stop(); }catch(e){}
+      audioSource = null;
+    }
+  }
+  function playPcmBase64(b64, mime, onDone, onFail){
+    var ctx = ensureAudio();
+    if (!ctx){ onFail(); return; }
+    var rate = 24000;
+    var m = /rate=(\d+)/.exec(mime || "");
+    if (m) rate = parseInt(m[1], 10) || rate;
+    var bin;
+    try{ bin = atob(b64); }catch(e){ onFail(); return; }
+    var samples = Math.floor(bin.length / 2);
+    if (!samples){ onFail(); return; }
+    var buffer = ctx.createBuffer(1, samples, rate);
+    var ch = buffer.getChannelData(0);
+    for (var i = 0; i < samples; i++){
+      var lo = bin.charCodeAt(i * 2), hi = bin.charCodeAt(i * 2 + 1);
+      var val = (hi << 8) | lo;
+      if (val >= 32768) val -= 65536;
+      ch[i] = val / 32768;
+    }
+    stopAudio();
+    var src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.connect(ctx.destination);
+    audioSource = src;
+    src.onended = function(){
+      if (audioSource === src) audioSource = null;
+      onDone();
+    };
+    /* iOS: contexto precisa estar rodando; se estiver suspenso, tenta retomar */
+    var p = ctx.state === "suspended" ? ctx.resume() : null;
+    if (p && p.then){
+      p.then(function(){ try{ src.start(); }catch(e){ onFail(); } })
+       .catch(function(){ onFail(); });
+    } else {
+      try{ src.start(); }catch(e){ onFail(); }
+    }
+  }
+  /* traduz o erro do Gemini para português simples */
+  function ttsErrorReason(status, data){
+    var apiMsg = "";
+    try{ apiMsg = (data && data.error && data.error.message) || ""; }catch(e){}
+    if (status === 400) return "o Google recusou o pedido — confira se a chave foi colada inteira";
+    if (status === 401 || status === 403) return "a chave não foi aceita pelo Google — confira a chave no botão Cérebro";
+    if (status === 404) return "o modelo de voz do Gemini não foi encontrado para esta chave";
+    if (status === 429) return "limite gratuito do Gemini atingido por agora — espera um pouco e tenta de novo";
+    if (status >= 500) return "o servidor do Google deu erro (" + status + ") — tenta de novo em instantes";
+    if (status) return "o Google respondeu com erro " + status + (apiMsg ? " (" + apiMsg + ")" : "");
+    return "o Gemini não devolveu áudio" + (apiMsg ? " (" + apiMsg + ")" : "");
+  }
+  function speakGemini(text, my, thenListen, onPath){
+    var key = getKey(); /* a mesma chave salva no painel Cérebro */
+    setState("thinking");
+    function fail(reason){
+      if (my !== speakSeq) return;
+      /* nunca cair em silêncio na voz do aparelho: mostra o motivo na tela */
+      showVoiceNotice("A voz do Gemini falhou: " + reason + ". Usando a voz do aparelho.", true);
+      if (onPath) onPath(false);
+      speakSynth(text, my, thenListen);
+    }
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/" + TTS_MODEL + ":generateContent", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "x-goog-api-key":key},
+      body: JSON.stringify({
+        contents:[{parts:[{text:text}]}],
+        generationConfig:{
+          responseModalities:["AUDIO"],
+          speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:TTS_VOICE}}}
+        }
+      })
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return {ok:res.ok, status:res.status, data:data};
+      });
+    }).then(function(r){
+      if (my !== speakSeq) return;
+      var part = null;
+      try{ part = r.data.candidates[0].content.parts[0].inlineData; }catch(e){}
+      if (!r.ok || !part || !part.data){
+        fail(ttsErrorReason(r.ok ? 0 : r.status, r.data));
+        return;
+      }
+      setState("speaking");
+      var playbackFailed = false;
+      playPcmBase64(part.data, part.mimeType, function(){
+        if (my !== speakSeq) return;
+        setState("idle");
+        if (thenListen) setTimeout(maybeListen, 380);
+      }, function(){
+        playbackFailed = true;
+        fail("não consegui reproduzir o áudio neste aparelho");
+      });
+      /* áudio a caminho: confirma qual caminho foi usado (teste de voz) */
+      if (!playbackFailed){
+        clearVoiceNotice();
+        if (onPath) onPath(true);
+      }
+    }).catch(function(){
+      fail("sem conexão com o Google — confere a internet");
+    });
+  }
+
+  function speakSynth(text, my, thenListen){
+    if (!("speechSynthesis" in window)){
+      setState("idle");
+      if (thenListen) maybeListen();
+      return;
+    }
+    try{ speechSynthesis.cancel(); }catch(e){}
+    pickVoice(); /* vozes podem ter chegado sem disparar o evento */
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "pt-BR";
+    if (ptVoiceIsMale){
+      u.rate = 1.0; u.pitch = 0.85;
+    } else {
+      /* só voz feminina/neutra no aparelho: tom bem grave pra soar masculina */
+      u.rate = 0.95; u.pitch = 0.55;
+    }
+    if (ptVoice) u.voice = ptVoice;
+    setState("speaking");
+    var done = false;
+    function finish(){
+      if (done || my !== speakSeq) return;
+      done = true;
+      setState("idle");
+      if (thenListen) setTimeout(maybeListen, 380);
+    }
+    u.onend = finish; u.onerror = finish;
+    /* rede de segurança: alguns navegadores não disparam onend */
+    setTimeout(finish, Math.max(4000, text.length * 110));
+    speechSynthesis.speak(u);
+  }
+
+  /* onPath(usedGemini): avisa qual caminho de voz foi usado (teste de voz) */
+  function speak(text, thenListen, onPath){
+    showMarques(text);
+    var my = ++speakSeq;
+    stopAudio();
+    if ("speechSynthesis" in window){ try{ speechSynthesis.cancel(); }catch(e){} }
+    ensureAudio(); /* destrava o áudio no gesto do usuário (iOS) */
+    if (getKey()){
+      speakGemini(text, my, thenListen, onPath);
+    } else {
+      if (onPath) onPath(false);
+      speakSynth(text, my, thenListen);
+    }
+  }
+  /* teste exato do caminho que será usado, dizendo na tela qual foi */
+  function testVoice(){
+    ensureAudio();
+    if (getKey()){
+      showVoiceNotice("Testando a voz masculina do Gemini (Charon)…", false);
+      speak("Olá, Murilo. Sou o Marques.", false, function(usedGemini){
+        if (usedGemini){
+          showVoiceNotice("Teste feito com a voz masculina do Gemini (Charon) ✓", false);
+        }
+        /* se falhou, o aviso de erro já foi mostrado por speakGemini */
+      });
+    } else {
+      showVoiceNotice("Sem chave — testando a voz do aparelho (feminina no iPhone). Cole sua chave gratuita do Gemini no botão Cérebro para a voz masculina.", true);
+      speak("Olá, Murilo. Sou o Marques.", false);
+    }
+  }
+
+  /* ---------- voz: ouvir ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  if (!SR){
+    voiceHint.innerHTML = "Este navegador não ouve por voz — escreva o comando abaixo ou toque nos exemplos. No Chrome, o Marques ouve você.";
+  }
+  function buildRecognition(){
+    var r = new SR();
+    r.lang = "pt-BR"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    r.onresult = function(ev){
+      var final = "", interim = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++){
+        var t = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) final += t; else interim += t;
+      }
+      if (interim) showYou(interim + "…");
+      if (final.trim()){
+        wantListen = false;
+        try{ r.stop(); }catch(e){}
+        handleCommand(final.trim());
+      }
+    };
+    r.onerror = function(ev){
+      recognizing = false;
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed"){
+        wantListen = false; setState("idle");
+        showMarques("Não consegui acessar o microfone. Libere o microfone para esta página e toque em Ouvir de novo — ou escreva abaixo.");
+      } else if (ev.error === "no-speech"){
+        setState("idle");
+        if (activated) showMarques("Não ouvi nada, Murilo. Toque em Ouvir quando quiser falar comigo.");
+      } else if (ev.error !== "aborted"){
+        setState("idle");
+      }
+    };
+    r.onend = function(){
+      recognizing = false;
+      if (state === "listening") setState("idle");
+    };
+    return r;
+  }
+  function maybeListen(){
+    if (!activated || !SR || recognizing || state === "speaking" || state === "thinking") return;
+    startListening();
+  }
+  function startListening(){
+    if (!SR){
+      showMarques("Este navegador não reconhece voz. Escreva o comando no campo abaixo, Murilo.");
+      return;
+    }
+    if (recognizing) return;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    stopAudio();
+    speakSeq++;
+    if (!recognition) recognition = buildRecognition();
+    wantListen = true;
+    try{
+      recognition.start();
+      recognizing = true;
+      setState("listening");
+      showYou("Ouvindo… pode falar.");
+    }catch(e){
+      recognizing = false; setState("idle");
+    }
+  }
+  function stopListening(){
+    wantListen = false;
+    if (recognition && recognizing){ try{ recognition.stop(); }catch(e){} }
+    recognizing = false;
+    if (state === "listening") setState("idle");
+  }
+
+  /* ---------- cérebro (Gemini) ---------- */
+  /* uma única fonte da chave: o painel salva e a voz/cérebro leem daqui */
+  function getKey(){
+    if (memoryKey) return memoryKey;
+    try{ return (localStorage.getItem(KEY_STORE) || "").trim(); }catch(e){ return ""; }
+  }
+  function setKey(k){
+    memoryKey = k;
+    keyPersisted = true;
+    try{
+      localStorage.setItem(KEY_STORE, k);
+      /* confere que o que ficou salvo é a mesma chave que a voz vai ler */
+      if ((localStorage.getItem(KEY_STORE) || "").trim() !== k) keyPersisted = false;
+    }catch(e){ keyPersisted = false; }
+    return keyPersisted;
+  }
+  function clearKey(){
+    memoryKey = "";
+    try{ localStorage.removeItem(KEY_STORE); }catch(e){}
+  }
+  function refreshBrainUI(msg, cls){
+    var has = !!getKey();
+    brainDot.classList.toggle("ok", has);
+    if (brainStateBox){
+      brainStateBox.textContent = has
+        ? "Chave conectada ✓ — voz masculina do Gemini ativa" +
+          (keyPersisted ? "." : " (nesta sessão; este aparelho não guardou a chave, cole de novo ao reabrir).")
+        : "Sem chave — usando a voz do aparelho (feminina no iPhone). Cole sua chave gratuita do Gemini para a voz masculina.";
+      brainStateBox.className = "state-box " + (has ? "ok" : "warn");
+    }
+    if (msg !== undefined){
+      brainMsg.textContent = msg;
+      brainMsg.className = "msg" + (cls ? " " + cls : "");
+    } else {
+      brainMsg.textContent = has ? "Cérebro conectado neste aparelho." : "Nenhuma chave salva neste aparelho.";
+      brainMsg.className = "msg" + (has ? " ok" : "");
+    }
+  }
+  function toggleBrain(force){
+    var open = force !== undefined ? force : !brainPanel.classList.contains("open");
+    brainPanel.classList.toggle("open", open);
+    brainBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) setTimeout(function(){ keyInput.focus(); }, 60);
+  }
+  brainBtn.addEventListener("click", function(){ toggleBrain(); });
+  $("brainForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var k = keyInput.value.trim();
+    if (!k){ refreshBrainUI("Cole a chave primeiro.", "err"); return; }
+    var persisted = setKey(k);
+    keyInput.value = "";
+    clearVoiceNotice();
+    refreshBrainUI(persisted
+      ? "Chave salva neste aparelho. Testando a voz masculina agora…"
+      : "Chave ativa nesta sessão (o aparelho não guardou). Testando a voz masculina agora…", "ok");
+    refreshVoiceSelect();
+    /* salvar a chave já dispara o teste da voz masculina, pelo mesmo caminho real */
+    testVoice();
+  });
+  $("removeKeyBtn").addEventListener("click", function(){
+    clearKey();
+    keyInput.value = "";
+    clearVoiceNotice();
+    refreshBrainUI("Chave removida deste aparelho. Voltou para a voz do aparelho.");
+    refreshVoiceSelect();
+  });
+  $("testVoiceBtn").addEventListener("click", testVoice);
+
+  function askGemini(question){
+    var key = getKey();
+    setState("thinking");
+    showMarques("Pensando…");
+    history.push({role:"user", parts:[{text:question}]});
+    if (history.length > 12) history = history.slice(history.length - 12);
+
+    var body = {
+      systemInstruction:{parts:[{text:
+        "Você é o Marques, assistente de voz da MRL Marques, criado por Murilo Marques Nogueira. " +
+        "A MRL Marques faz sistemas sob medida para empresas: orçamentos, agendamento, gerenciamento, catálogos, cardápios e controle de ponto. " +
+        "Responda sempre em português do Brasil, de forma curta e direta (no máximo três frases), porque sua resposta será falada em voz alta. " +
+        "Nunca use markdown, listas, emojis ou símbolos. Chame o usuário de Murilo quando fizer sentido. " +
+        "Se não souber algo, diga isso com honestidade."
+      }]},
+      contents: history,
+      generationConfig:{maxOutputTokens:240, temperature:0.7}
+    };
+
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "x-goog-api-key":key},
+      body: JSON.stringify(body)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return {ok:res.ok, status:res.status, data:data};
+      });
+    }).then(function(r){
+      if (!r.ok){
+        history.pop();
+        var msg = (r.data && r.data.error && r.data.error.message) || "";
+        if (r.status === 400 || r.status === 403){
+          speak("Murilo, o cérebro recusou a chave. Confira se ela foi colada inteira no botão Cérebro.", activated);
+          toggleBrain(true);
+          refreshBrainUI("O Google recusou esta chave" + (msg ? ": " + msg : ".") , "err");
+        } else if (r.status === 429){
+          speak("Bati no limite gratuito do cérebro por agora, Murilo. Espera um pouco e pergunta de novo.", activated);
+        } else {
+          speak("O cérebro deu erro agora, Murilo. Tenta de novo em instantes.", activated);
+        }
+        return;
+      }
+      var text = "";
+      try{
+        text = r.data.candidates[0].content.parts.map(function(p){ return p.text || ""; }).join(" ").trim();
+      }catch(e){}
+      if (!text){
+        history.pop();
+        speak("Não consegui formular uma resposta agora, Murilo. Pergunta de outro jeito?", activated);
+        return;
+      }
+      history.push({role:"model", parts:[{text:text}]});
+      speak(text, activated);
+    }).catch(function(){
+      history.pop();
+      speak("Sem conexão com o cérebro agora, Murilo. Confere a internet e tenta de novo.", activated);
+    });
+  }
+
+  /* ---------- comandos locais ---------- */
+  function norm(s){
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+            .replace(/[?!.,;:]/g," ").replace(/\s+/g," ").trim();
+  }
+  function greeting(){
+    var h = new Date().getHours();
+    return h >= 5 && h < 12 ? "Bom dia" : (h >= 12 && h < 18 ? "Boa tarde" : "Boa noite");
+  }
+  function findSystem(n){
+    for (var i = 0; i < SYSTEMS.length; i++){
+      var sys = SYSTEMS[i];
+      for (var j = 0; j < sys.keys.length; j++){
+        if (n.indexOf(sys.keys[j]) !== -1) return sys;
+      }
+    }
+    return null;
+  }
+
+  function handleCommand(raw){
+    showYou(raw);
+    var n = norm(raw);
+    /* aceita "Marques, ..." / "ei Marques ..." */
+    n = n.replace(/^(ei|oi|ola|hey|fala)\s+marques\s+/, "")
+         .replace(/^marques\s+/, "")
+         .replace(/\s+marques$/, "");
+
+    if (!n){ speak("Pois não, Murilo. O que você precisa?", activated); return; }
+
+    /* parar / desativar */
+    if (/^(parar|para|silencio|cala a boca|desativar|desliga|tchau|ate mais)\b/.test(n)){
+      activated = false;
+      activateBtn.textContent = "Ativar";
+      speak("Entendido, Murilo. Marques em espera. É só me ativar de novo.", false);
+      return;
+    }
+
+    /* abrir sistema */
+    var sys = findSystem(n);
+    var wantsOpen = /\b(abre|abrir|abra|mostra|mostrar|acessa|acessar|entra|entrar|vai para|ir para|leva)\b/.test(n);
+    if (sys && (wantsOpen || n.split(" ").length <= 4)){
+      window.open(sys.url, "_blank", "noopener");
+      speak("Abrindo " + sys.name + ", Murilo.", activated);
+      return;
+    }
+
+    /* horas */
+    if (/\b(horas|hora|horario)\b/.test(n)){
+      var d = new Date();
+      var hh = d.getHours(), mm = d.getMinutes();
+      var txt = "Agora são " + hh + (mm === 0 ? " horas em ponto" :
+        " e " + (mm < 10 ? "0" : "") + mm) + ", Murilo.";
+      speak(txt, activated); return;
+    }
+    /* data */
+    if (/\b(data|dia e hoje|que dia|hoje e que dia|dia da semana)\b/.test(n)){
+      var hoje = new Date().toLocaleDateString("pt-BR",
+        {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+      speak("Hoje é " + hoje + ", Murilo.", activated); return;
+    }
+    /* quem é você */
+    if (/(quem e voce|seu nome|como voce se chama|o que voce e)/.test(n)){
+      speak("Sou o Marques, assistente da MRL Marques, criado por você, Murilo. " +
+            "Abro seus sistemas, falo as horas e, com o cérebro conectado, respondo o que você perguntar.", activated);
+      return;
+    }
+    /* ajuda */
+    if (/(o que voce sabe|o que voce faz|ajuda|comandos|suas funcoes)/.test(n)){
+      speak("Posso abrir seus sistemas: orçamentos, agenda do salão, gerenciamento, catálogo, cardápio, ponto, painel da equipe, WhatsApp e GitHub. " +
+            "Também falo as horas e a data. E com o cérebro conectado no botão Cérebro, respondo perguntas abertas.", activated);
+      return;
+    }
+    /* status do cérebro */
+    if (/(cerebro|conectado|status)/.test(n)){
+      speak(getKey()
+        ? "Cérebro conectado e pronto, Murilo. Pode perguntar."
+        : "Ainda estou sem cérebro conectado, Murilo. Toque no botão Cérebro e cole sua chave gratuita do Gemini.", activated);
+      return;
+    }
+    /* saudação */
+    if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai|fala ai)\b/.test(n) && n.split(" ").length <= 5){
+      speak(greeting() + ", Murilo. Marques a postos. O que vamos construir?", activated);
+      return;
+    }
+    /* obrigado */
+    if (/\b(obrigado|valeu|brigado)\b/.test(n)){
+      speak("Às ordens, Murilo. Enquanto o mundo continua girando, nós continuamos construindo.", activated);
+      return;
+    }
+    /* ativar por comando */
+    if (/^(ativar|ativa|acorda|iniciar|inicia)\b/.test(n)){ activate(); return; }
+
+    /* pergunta aberta -> cérebro */
+    if (getKey()){ askGemini(raw); return; }
+    speak("Para responder isso eu preciso do cérebro conectado, Murilo. " +
+          "Toque no botão Cérebro e cole sua chave gratuita do Gemini. " +
+          "Enquanto isso, posso abrir seus sistemas e falar as horas.", false);
+    toggleBrain(true);
+  }
+
+  /* ---------- ativação ---------- */
+  function activate(){
+    activated = true;
+    activateBtn.textContent = "Ativado ✓";
+    speak(greeting() + ", Murilo. Marques ativado. " +
+          "Enquanto o mundo continua girando, nós continuamos construindo. " +
+          (SR ? "Pode falar." : "Escreva seu comando abaixo."),
+          true);
+  }
+  activateBtn.addEventListener("click", activate);
+  micBtn.addEventListener("click", function(){
+    if (state === "listening"){ stopListening(); return; }
+    activated = true;
+    activateBtn.textContent = "Ativado ✓";
+    startListening();
+  });
+  stopBtn.addEventListener("click", function(){
+    activated = false;
+    activateBtn.textContent = "Ativar";
+    stopListening();
+    speakSeq++;
+    stopAudio();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    setState("idle");
+    showMarques("Parado. Toque em Ativar quando quiser continuar, Murilo.");
+  });
+  $("askForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var input = $("askInput");
+    var v = input.value.trim();
+    if (!v) return;
+    input.value = "";
+    activated = true;
+    activateBtn.textContent = "Ativado ✓";
+    handleCommand(v);
+  });
+
+  /* ---------- chips + sistemas ---------- */
+  var chipsEl = $("chips");
+  EXAMPLES.forEach(function(ex){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = ex;
+    b.addEventListener("click", function(){
+      activated = true; activateBtn.textContent = "Ativado ✓";
+      handleCommand(ex);
+    });
+    chipsEl.appendChild(b);
+  });
+  var sysEl = $("systems");
+  var nodeSvg = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="#ffc400" stroke-width="1.6"/>' +
+    '<circle cx="12" cy="12" r="2.6" fill="#ffc400"/></svg>';
+  SYSTEMS.forEach(function(sys){
+    var a = document.createElement("a");
+    a.className = "sys"; a.href = sys.url; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = nodeSvg + "<span>" + sys.name + "<small>" + sys.desc + "</small></span>";
+    sysEl.appendChild(a);
+  });
+
+  refreshBrainUI();
+  refreshVoiceSelect();
+  setState("idle");
+
+  /* ---------- núcleo animado ---------- */
+  var canvas = $("core"), ctx = canvas.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 640, H = 640, DPR = 1;
+  function resize(){
+    var r = canvas.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, r.width); H = W;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  var particles = [];
+  for (var i = 0; i < 46; i++){
+    particles.push({
+      orbit: 0.30 + Math.random() * 0.20,
+      angle: Math.random() * Math.PI * 2,
+      speed: (0.12 + Math.random() * 0.5) * (Math.random() < 0.5 ? -1 : 1),
+      size: 1 + Math.random() * 2.2,
+      alpha: 0.25 + Math.random() * 0.75
+    });
+  }
+  var rings = [];   /* ondas ao ouvir/falar */
+  var lastRing = 0;
+
+  function hexPath(cx, cy, r, rot){
+    ctx.beginPath();
+    for (var k = 0; k < 6; k++){
+      var a = rot + k * Math.PI / 3;
+      var x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function draw(now){
+    var t = now / 1000;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2;
+
+    /* intensidade por estado */
+    var amp, speedMul, glow;
+    if (state === "listening"){ amp = 0.55 + 0.45 * Math.sin(t * 5.2); speedMul = 2.2; glow = 0.95; }
+    else if (state === "speaking"){ amp = 0.5 + 0.5 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 2.7)); speedMul = 1.6; glow = 1; }
+    else if (state === "thinking"){ amp = 0.35 + 0.3 * Math.sin(t * 9); speedMul = 4.2; glow = 0.8; }
+    else { amp = 0.22 + 0.14 * Math.sin(t * 1.4); speedMul = 0.7; glow = 0.55; }
+    if (reduced){ amp = 0.3; speedMul = 0.15; }
+
+    var pulse = 1 + amp * 0.05;
+
+    /* halo */
+    var halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.98);
+    halo.addColorStop(0, "rgba(255,196,0," + (0.16 * glow + amp * 0.08) + ")");
+    halo.addColorStop(0.55, "rgba(255,196,0," + (0.05 * glow) + ")");
+    halo.addColorStop(1, "rgba(255,196,0,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.98, 0, Math.PI * 2); ctx.fill();
+
+    /* ondas expansivas */
+    if ((state === "listening" || state === "speaking") && !reduced && now - lastRing > 900){
+      rings.push({r: R * 0.30, a: 0.5}); lastRing = now;
+    }
+    rings = rings.filter(function(rg){ return rg.a > 0.01; });
+    rings.forEach(function(rg){
+      rg.r += R * 0.006; rg.a *= 0.965;
+      ctx.beginPath(); ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255,196,0," + rg.a + ")"; ctx.lineWidth = 1.5; ctx.stroke();
+    });
+
+    /* trilha de circuito circular + nós */
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.90, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,196,0,0.14)"; ctx.lineWidth = 1; ctx.stroke();
+    for (var nIdx = 0; nIdx < 12; nIdx++){
+      var na = nIdx * Math.PI / 6 + (reduced ? 0 : t * 0.05 * speedMul);
+      var nx = cx + Math.cos(na) * R * 0.90, ny = cy + Math.sin(na) * R * 0.90;
+      ctx.beginPath(); ctx.arc(nx, ny, nIdx % 3 === 0 ? 3.4 : 2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,196,0," + (nIdx % 3 === 0 ? 0.75 : 0.35) + ")"; ctx.fill();
+      if (nIdx % 3 === 0){
+        ctx.beginPath();
+        ctx.moveTo(nx, ny);
+        ctx.lineTo(cx + Math.cos(na) * R * 0.80, cy + Math.sin(na) * R * 0.80);
+        ctx.strokeStyle = "rgba(255,196,0,0.20)"; ctx.stroke();
+      }
+    }
+
+    /* marcas de relógio */
+    for (var m = 0; m < 60; m++){
+      var ma = m * Math.PI / 30;
+      var long = m % 5 === 0;
+      var r1 = R * (long ? 0.815 : 0.845), r2 = R * 0.875;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ma) * r1, cy + Math.sin(ma) * r1);
+      ctx.lineTo(cx + Math.cos(ma) * r2, cy + Math.sin(ma) * r2);
+      ctx.strokeStyle = "rgba(255,196,0," + (long ? 0.5 : 0.18) + ")";
+      ctx.lineWidth = long ? 2 : 1; ctx.stroke();
+    }
+
+    /* hexágonos girando em sentidos opostos */
+    var rot1 = (reduced ? 0.3 : t * 0.16 * speedMul);
+    var rot2 = (reduced ? 0 : -t * 0.11 * speedMul);
+    var rot3 = (reduced ? 0.15 : t * 0.07 * speedMul);
+
+    hexPath(cx, cy, R * 0.76 * pulse, rot1);
+    ctx.strokeStyle = "rgba(255,196,0," + (0.30 + amp * 0.25) + ")"; ctx.lineWidth = 1.6; ctx.stroke();
+
+    hexPath(cx, cy, R * 0.64 * pulse, rot2 + Math.PI / 6);
+    ctx.strokeStyle = "rgba(255,196,0," + (0.5 + amp * 0.3) + ")"; ctx.lineWidth = 2.4; ctx.stroke();
+    /* nós nos vértices */
+    for (var v = 0; v < 6; v++){
+      var va = rot2 + Math.PI / 6 + v * Math.PI / 3;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(va) * R * 0.64 * pulse, cy + Math.sin(va) * R * 0.64 * pulse, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffc400"; ctx.fill();
+    }
+
+    hexPath(cx, cy, R * 0.50, rot3);
+    ctx.strokeStyle = "rgba(255,226,122," + (0.35 + amp * 0.3) + ")"; ctx.lineWidth = 1.4;
+    ctx.setLineDash([10, 7]); ctx.stroke(); ctx.setLineDash([]);
+
+    /* arcos de energia */
+    for (var arc = 0; arc < 3; arc++){
+      var start = (reduced ? arc * 2.1 : t * (0.5 + arc * 0.23) * speedMul + arc * 2.1);
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * (0.56 + arc * 0.045), start, start + 0.9 + amp * 0.7);
+      ctx.strokeStyle = "rgba(255,196,0," + (0.35 + amp * 0.45) + ")";
+      ctx.lineWidth = 3 - arc * 0.6; ctx.lineCap = "round"; ctx.stroke();
+    }
+
+    /* partículas orbitando */
+    particles.forEach(function(p){
+      if (!reduced) p.angle += p.speed * 0.008 * speedMul;
+      var pr = R * p.orbit * (1 + amp * 0.04);
+      var px = cx + Math.cos(p.angle) * pr, py = cy + Math.sin(p.angle) * pr;
+      ctx.beginPath(); ctx.arc(px, py, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,214,64," + (p.alpha * (0.45 + amp * 0.55)) + ")"; ctx.fill();
+    });
+
+    /* olho / núcleo */
+    var coreR = R * 0.235 * (1 + amp * 0.13);
+    var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 1.9);
+    core.addColorStop(0, "rgba(255,244,196," + (0.95) + ")");
+    core.addColorStop(0.35, "rgba(255,196,0," + (0.85 * glow + amp * 0.15) + ")");
+    core.addColorStop(0.75, "rgba(255,150,0," + (0.28 * glow) + ")");
+    core.addColorStop(1, "rgba(255,150,0,0)");
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(cx, cy, coreR * 1.9, 0, Math.PI * 2); ctx.fill();
+
+    /* íris hexagonal */
+    hexPath(cx, cy, coreR, rot2 * 1.6);
+    ctx.fillStyle = "rgba(20,14,0,0.88)"; ctx.fill();
+    ctx.strokeStyle = "#ffc400"; ctx.lineWidth = 2.6; ctx.stroke();
+
+    hexPath(cx, cy, coreR * 0.68, -rot2 * 1.6 + Math.PI / 6);
+    ctx.strokeStyle = "rgba(255,226,122,0.85)"; ctx.lineWidth = 1.6; ctx.stroke();
+
+    /* pupila que "olha" conforme o estado */
+    var look = state === "listening" ? Math.sin(t * 1.8) * coreR * 0.16
+             : state === "thinking" ? Math.sin(t * 6) * coreR * 0.20
+             : Math.sin(t * 0.7) * coreR * 0.08;
+    var pupilR = coreR * (0.30 + amp * 0.10);
+    var pupil = ctx.createRadialGradient(cx + look, cy, 0, cx + look, cy, pupilR * 1.8);
+    pupil.addColorStop(0, "#fff7d6");
+    pupil.addColorStop(0.5, "#ffc400");
+    pupil.addColorStop(1, "rgba(255,150,0,0)");
+    ctx.fillStyle = pupil;
+    ctx.beginPath(); ctx.arc(cx + look, cy, pupilR * 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + look, cy, pupilR * 0.55, 0, Math.PI * 2);
+    ctx.fillStyle = "#fffbe8"; ctx.fill();
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
