@@ -213,6 +213,75 @@
   .team-box{font-size:13.5px;line-height:1.65;color:var(--muted);white-space:pre-line;word-wrap:break-word}
   .team-box b{color:var(--gold2);font-weight:500}
 
+  /* fontes da busca na web */
+  .sources-box{display:none;margin-top:12px;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.35)}
+  .sources-box.open{display:block}
+  .sources-box h3{margin:0 0 8px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+  .sources-box ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .sources-box a{color:var(--gold2);font-size:13px;line-height:1.5;word-break:break-word}
+  .sources-box .none{font-size:12.5px;color:var(--muted)}
+
+  /* atalhos rápidos */
+  .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .shortcut{
+    display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);
+    border:1px solid var(--line2);border-radius:14px;padding:16px 14px;font-size:14px;font-weight:700;
+    min-height:60px;background:rgba(0,0,0,.35);transition:border-color .2s,background .2s
+  }
+  .shortcut:hover{border-color:var(--gold);background:rgba(255,196,0,.06)}
+  .shortcut small{display:block;color:var(--faint);font-size:10.5px;margin-top:2px;font-weight:400;letter-spacing:.06em}
+  .panel.flash{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-dim),0 0 24px rgba(255,196,0,.18)}
+
+  /* treino de lógica */
+  .logic-meta{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .logic-title{font-size:16px;font-weight:700;margin:0 0 8px}
+  .logic-prompt{font-size:14px;line-height:1.65;color:var(--text);margin:0}
+  .logic-code{
+    margin:12px 0 0;max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:10px;
+    background:#050505;padding:12px 14px;font-family:inherit;font-size:12.5px;line-height:1.6;white-space:pre
+  }
+  .logic-reveal{display:none;margin-top:12px;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.4)}
+  .logic-reveal.open{display:block}
+  .logic-reveal h3{margin:0 0 8px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+  .logic-reveal p{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+  .logic-reveal pre{margin:0;overflow:auto;font-family:inherit;font-size:12.5px;line-height:1.6;white-space:pre}
+
+  /* modo foco */
+  .focus-timer{
+    text-align:center;font-size:clamp(52px,14vw,76px);font-weight:800;letter-spacing:.06em;
+    color:var(--gold2);line-height:1.1;font-variant-numeric:tabular-nums
+  }
+  .focus-label{text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .focus-bar{height:8px;border:1px solid var(--line2);border-radius:999px;margin:16px 0 4px;overflow:hidden;background:rgba(0,0,0,.4)}
+  .focus-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .5s linear}
+
+  /* modo apresentação */
+  .presentation{
+    display:none;position:fixed;inset:0;z-index:60;background:
+      radial-gradient(820px 620px at 50% 42%, rgba(255,196,0,.14), rgba(255,196,0,0) 62%),#050505;
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:28px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+  }
+  .presentation.open{display:flex}
+  .pres-logo{position:relative;width:min(62vw,340px);aspect-ratio:1/1}
+  .pres-logo svg{position:absolute;inset:0;width:100%;height:100%}
+  .pres-spin{transform-origin:50% 50%;animation:presSpin 26s linear infinite}
+  .pres-spin-rev{transform-origin:50% 50%;animation:presSpinRev 19s linear infinite}
+  .pres-pulse{transform-origin:50% 50%;animation:presPulse 2.6s ease-in-out infinite}
+  @keyframes presSpin{to{transform:rotate(360deg)}}
+  @keyframes presSpinRev{to{transform:rotate(-360deg)}}
+  @keyframes presPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .presentation h2{margin:26px 0 0;font-size:clamp(38px,10vw,68px);letter-spacing:.24em;font-weight:800;line-height:1}
+  .presentation h2 span{color:var(--gold)}
+  .presentation .pres-phrase{margin-top:12px;font-size:clamp(13px,3.4vw,17px);color:var(--gold2);letter-spacing:.06em}
+  .presentation .pres-sub{margin-top:8px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .presentation .pres-text{
+    margin:26px auto 0;max-width:640px;font-size:clamp(15px,4vw,19px);line-height:1.6;color:var(--text);
+    border:1px solid var(--line2);border-radius:16px;padding:16px 20px;background:rgba(0,0,0,.45)
+  }
+  .presentation .pres-exit{margin-top:24px}
+  .presentation .pres-hint{margin-top:12px;font-size:11.5px;color:var(--faint);letter-spacing:.08em}
+
   footer{margin-top:26px;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);animation:rise .7s .24s ease both}
   footer span{color:var(--gold-dim)}
 
@@ -275,6 +344,7 @@
     </div>
     <div class="head-actions">
       <button class="btn" id="brainBtn" type="button" aria-expanded="false"><span class="dot" id="brainDot"></span>Cérebro</button>
+      <button class="btn" id="presentationBtn" type="button">Apresentação</button>
       <button class="btn primary" id="activateBtn" type="button">Ativar</button>
     </div>
   </header>
@@ -282,7 +352,7 @@
   <section class="panel brain" id="brainPanel" aria-label="Configuração do cérebro">
     <h2>Cérebro — chave do Gemini</h2>
     <div class="state-box warn" id="brainStateBox" role="status">Sem chave — usando a voz do aparelho (feminina no iPhone). Cole sua chave gratuita do Gemini para a voz masculina.</div>
-    <p>Cole a sua chave gratuita do Gemini para o Marques responder perguntas abertas, <b>criar código na tela</b> para copiar ou baixar e falar com <b>voz masculina</b>. A chave fica <b>só neste aparelho</b>, nunca sai daqui além de falar com o Google. Sem chave, ele já abre seus sistemas, fala as horas e a data — mas com a voz do aparelho.</p>
+    <p>Cole a sua chave gratuita do Gemini para o Marques responder perguntas abertas, <b>criar código na tela</b> para copiar ou baixar, <b>pesquisar na web com fontes</b>, <b>traduzir e revisar textos</b> e falar com <b>voz masculina</b>. A chave fica <b>só neste aparelho</b>, nunca sai daqui além de falar com o Google. Sem chave, ele já abre seus sistemas, fala as horas e a data — mas com a voz do aparelho.</p>
     <form id="brainForm">
       <input id="keyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole a chave do Gemini aqui" aria-label="Chave do Gemini" />
       <button class="btn primary" type="submit">Salvar</button>
@@ -334,6 +404,11 @@
           <p id="marquesText" class="empty">Aguardando ativação.</p>
         </div>
 
+        <div class="sources-box" id="sourcesBox" aria-label="Fontes da busca na web">
+          <h3>Fontes da busca</h3>
+          <ul id="sourcesList"></ul>
+        </div>
+
         <div class="code-box" id="codeBox" aria-label="Código gerado pelo Marques">
           <div class="code-head">
             <span class="code-file" id="codeFile">codigo.txt</span>
@@ -359,12 +434,55 @@
                  placeholder="Escreva: Marques, abre os orçamentos" aria-label="Escrever comando ou pergunta" />
           <button class="btn primary" type="submit">Enviar</button>
         </form>
-        <p class="hint" id="voiceHint">Diga <b>“como estão meus sistemas?”</b>, <b>“o que a equipe fez?”</b>, <b>“lembra que…”</b>, <b>“me lembra amanhã às 9h de…”</b> ou, com o cérebro conectado, peça <b>“cria um script em Apps Script”</b>.</p>
+        <p class="hint" id="voiceHint">Diga <b>“resumo do dia”</b>, <b>“desafio de lógica”</b>, <b>“modo foco de 25 minutos”</b>, <b>“atalhos”</b>, <b>“pesquisa na web…”</b>, <b>“traduz para inglês: …”</b> ou <b>“como estão meus sistemas?”</b>.</p>
       </div>
 
       <div class="panel" aria-label="Comandos de exemplo">
         <h2>Experimente</h2>
         <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="panel" id="shortcutsPanel" aria-label="Atalhos rápidos">
+        <h2>Atalhos rápidos</h2>
+        <div class="shortcuts" id="shortcuts"></div>
+        <p class="note">São atalhos <b>web</b> para os seus sistemas e links de trabalho. Abrir programa instalado no PC quem faz é o <b>PhoneBox no A32</b> — por aqui eu não controlo o computador. Diga <b>“atalhos”</b> para vir direto para cá.</p>
+      </div>
+
+      <div class="panel" id="logicPanel" aria-label="Treino de lógica em JavaScript">
+        <h2>Treino de lógica JS</h2>
+        <div id="logicBody"></div>
+        <div class="logic-reveal" id="logicHintBox">
+          <h3>Dica</h3>
+          <p id="logicHintText"></p>
+        </div>
+        <div class="logic-reveal" id="logicSolutionBox">
+          <h3>Solução</h3>
+          <pre id="logicSolutionText"></pre>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" id="logicNewBtn" type="button">Desafio de lógica</button>
+          <button class="btn" id="logicHintBtn" type="button">Dica</button>
+          <button class="btn" id="logicSolutionBtn" type="button">Mostrar solução</button>
+          <button class="btn" id="logicEasyBtn" type="button">Está fácil</button>
+        </div>
+        <p class="note">Um desafio por vez, um conceito só. A solução fica escondida até você pedir <b>“mostra a solução”</b>; <b>“dica”</b> ajuda sem entregar, e <b>“está fácil”</b> sobe o nível.</p>
+      </div>
+
+      <div class="panel" id="focusPanel" aria-label="Modo foco">
+        <h2>Modo foco</h2>
+        <div class="focus-timer" id="focusTimer">25:00</div>
+        <div class="focus-label" id="focusLabel">Pomodoro pronto para começar</div>
+        <div class="focus-bar" aria-hidden="true"><i id="focusBarFill"></i></div>
+        <div class="panel-actions">
+          <button class="btn" type="button" data-focus-min="15">15 min</button>
+          <button class="btn primary" type="button" data-focus-min="25">25 min</button>
+          <button class="btn" type="button" data-focus-min="50">50 min</button>
+        </div>
+        <div class="panel-actions">
+          <button class="btn" id="focusPauseBtn" type="button">Pausar</button>
+          <button class="btn" id="focusCancelBtn" type="button">Cancelar foco</button>
+        </div>
+        <p class="note">Diga <b>“modo foco de 25 minutos”</b> (ou outro tempo). No fim eu aviso falando e por notificação, com a página aberta.</p>
       </div>
 
       <div class="panel" aria-label="Sistemas MRL Marques">
@@ -406,7 +524,36 @@
     </section>
   </main>
 
-  <footer>MRL Marques <span>◆</span> Marques v0.3 — memória · sistemas · equipe · lembretes</footer>
+  <div class="presentation" id="presentation" role="dialog" aria-label="Modo apresentação">
+    <div class="pres-logo" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g class="pres-spin" fill="none" stroke="#ffc400">
+          <polygon points="100,8 180,54 180,146 100,192 20,146 20,54" stroke-width="2.5" stroke-opacity=".55"/>
+          <circle cx="100" cy="8" r="5" fill="#ffc400" stroke="none"/>
+          <circle cx="180" cy="146" r="5" fill="#ffc400" stroke="none"/>
+          <circle cx="20" cy="146" r="5" fill="#ffc400" stroke="none"/>
+        </g>
+        <g class="pres-spin-rev" fill="none" stroke="#ffc400">
+          <polygon points="100,34 157,67 157,133 100,166 43,133 43,67" stroke-width="3"/>
+          <circle cx="157" cy="67" r="4.5" fill="#ffc400" stroke="none"/>
+          <circle cx="43" cy="133" r="4.5" fill="#ffc400" stroke="none"/>
+        </g>
+        <g class="pres-pulse">
+          <polygon points="100,66 129,83 129,117 100,134 71,117 71,83" fill="rgba(20,14,0,.9)" stroke="#ffe27a" stroke-width="2.5"/>
+          <circle cx="100" cy="100" r="13" fill="#ffc400"/>
+          <circle cx="100" cy="100" r="6" fill="#fffbe8"/>
+        </g>
+      </svg>
+    </div>
+    <h2>MAR<span>QUES</span></h2>
+    <div class="pres-phrase">Sistemas sob medida para a sua empresa</div>
+    <div class="pres-sub">Assistente · MRL Marques</div>
+    <p class="pres-text" id="presentationText">Marques a postos, Murilo.</p>
+    <button class="btn pres-exit" id="presentationExitBtn" type="button">Sair da apresentação</button>
+    <div class="pres-hint">Toque na tela ou aperte Esc para sair</div>
+  </div>
+
+  <footer>MRL Marques <span>◆</span> Marques v0.4 — foco · lógica · busca · apresentação · memória · sistemas · equipe · lembretes</footer>
 </div>
 
 <script>
@@ -427,10 +574,13 @@
     {id:"github",       name:"GitHub",           desc:"MrlMarques",          url:"https://github.com/MrlMarques",                      keys:["github"]}
   ];
   var EXAMPLES = [
+    "Resumo do dia","Como foram as vendas hoje?",
+    "Desafio de lógica","Modo foco de 25 minutos",
+    "Atalhos","Modo apresentação",
+    "Pesquisa na web: o que é um PWA?",
+    "Traduz para inglês: sistemas sob medida para a sua empresa",
     "Como estão meus sistemas?","O que a equipe fez?",
     "O que você lembra de mim?","Quais são meus lembretes?",
-    "Que horas são?","Marques, abre os orçamentos",
-    "Abre o painel da equipe",
     "Marques, cria um script em Apps Script","O que você sabe fazer?"
   ];
   var KEY_STORE = "mrl-marques-gemini-key";
@@ -441,6 +591,8 @@
   var MEMORY_STORE = "mrl-marques-memoria";
   var CONVO_STORE = "mrl-marques-conversa";
   var REMINDERS_STORE = "mrl-marques-lembretes";
+  var LOGIC_STORE = "mrl-marques-logica";
+  var SEARCH_MODEL = "gemini-2.5-flash"; /* busca na web com fontes (google_search) */
   var TEAM_API = "https://script.google.com/macros/s/AKfycbyS0jUOeE1MQEnETxl3Vwyk8gZ8nMkvcyI5KGZxtqjjRP4u0yisWwXXd4XH1hPP6fhD/exec";
   /* os 8 endereços conferidos no status (sem WhatsApp/GitHub) */
   var CHECK_SYSTEMS = SYSTEMS.slice(0, 8);
@@ -459,7 +611,14 @@
       copyCodeBtn=$("copyCodeBtn"), downloadCodeBtn=$("downloadCodeBtn"),
       closeCodeBtn=$("closeCodeBtn"), codeMsg=$("codeMsg"),
       memoryList=$("memoryList"), reminderList=$("reminderList"),
-      systemsStatus=$("systemsStatus"), teamBox=$("teamBox");
+      systemsStatus=$("systemsStatus"), teamBox=$("teamBox"),
+      sourcesBox=$("sourcesBox"), sourcesList=$("sourcesList"),
+      shortcutsPanel=$("shortcutsPanel"), shortcutsEl=$("shortcuts"),
+      logicBody=$("logicBody"), logicHintBox=$("logicHintBox"), logicHintText=$("logicHintText"),
+      logicSolutionBox=$("logicSolutionBox"), logicSolutionText=$("logicSolutionText"),
+      focusPanel=$("focusPanel"), focusTimerEl=$("focusTimer"), focusLabel=$("focusLabel"),
+      focusBarFill=$("focusBarFill"), focusPauseBtn=$("focusPauseBtn"),
+      presentationEl=$("presentation"), presentationText=$("presentationText");
 
   /* ---------- estado ---------- */
   var state = "idle";            // idle | listening | thinking | speaking
@@ -475,8 +634,12 @@
   var reminders = [];            // {id, text, at}
   var reminderTimers = {};
   var suppressConvo = false;     // teste de voz não entra na memória da conversa
+  var logicState = {level:1, index:0};  // nível do treino de lógica (guardado no aparelho)
+  var logicCurrent = null;              // desafio atual na tela
+  var focus = {running:false, paused:false, totalMs:25*60000, endAt:0, remainingMs:25*60000};
+  var presentationOpen = false, presentationFullscreen = false;
 
-  var STATE_LABEL = {idle:"Em espera", listening:"Ouvindo…", thinking:"Pensando…", speaking:"Falando…"};
+  var STATE_LABEL = {idle:"Em espera", listening:"Ouvindo…", thinking:"Pensando…", speaking:"Falando…", focus:"Modo foco"};
 
   function setState(s){
     state = s;
@@ -486,7 +649,10 @@
     micBtn.textContent = s==="listening" ? "■ Ouvindo" : "🎙 Ouvir";
   }
   function showYou(t){ youText.textContent = t; youText.classList.remove("empty"); }
-  function showMarques(t){ marquesText.textContent = t; marquesText.classList.remove("empty"); }
+  function showMarques(t){
+    marquesText.textContent = t; marquesText.classList.remove("empty");
+    if (presentationText) presentationText.textContent = t;
+  }
   /* aviso visível sobre qual voz foi usada / erro da voz do Gemini */
   function showVoiceNotice(text, isError){
     if (voiceAlert){
@@ -1114,13 +1280,15 @@
     codeText.textContent = lastCode.code;
     copyCodeBtn.disabled = false;
     downloadCodeBtn.disabled = false;
+    copyCodeBtn.textContent = lastCode.copyLabel || "Copiar código";
+    downloadCodeBtn.textContent = lastCode.downloadLabel || "Baixar arquivo";
   }
 
   copyCodeBtn.addEventListener("click", function(){
     if (!lastCode) return;
     function done(ok){
       setCodeMsg(ok
-        ? "Código copiado ✓ Cola onde precisar, Murilo."
+        ? (lastCode && lastCode.copyLabel ? "Texto copiado ✓ Cola onde precisar, Murilo." : "Código copiado ✓ Cola onde precisar, Murilo.")
         : "Não consegui copiar automaticamente — toca e segura no código para selecionar e copiar.",
         ok ? "ok" : "warn");
     }
@@ -1418,31 +1586,38 @@
       });
     });
   }
-  function checkSystems(){
-    setState("thinking");
-    showMarques("Conferindo os oito sistemas, Murilo…");
+  function checkSystems(opts){
+    opts = opts || {};
+    if (!opts.silent){
+      setState("thinking");
+      showMarques("Conferindo os oito sistemas, Murilo…");
+    }
     systemsStatus.textContent = "Conferindo os oito endereços…";
     systemsStatus.className = "systems-status";
     CHECK_SYSTEMS.forEach(function(sys){ setSysDot(sys.id, "checking"); });
-    Promise.all(CHECK_SYSTEMS.map(checkOneSystem)).then(function(results){
+    return Promise.all(CHECK_SYSTEMS.map(checkOneSystem)).then(function(results){
       var okList = [], failList = [];
       results.forEach(function(r){
         setSysDot(r.sys.id, r.ok ? "ok" : "fail");
         (r.ok ? okList : failList).push(r.sys.name);
       });
       var when = new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+      var summary;
       if (!failList.length){
         systemsStatus.textContent = "✓ Os 8 sistemas responderam às " + when + ": " + okList.join(", ") + ".";
         systemsStatus.className = "systems-status ok";
-        speak("Conferi os oito sistemas, Murilo, e todos responderam: orçamentos, agenda do salão, gerenciamento, catálogo, cardápio, controle de ponto, painel da equipe e página pessoal. Tudo no ar.", activated);
+        summary = "os oito sistemas responderam, tudo no ar";
+        if (!opts.silent) speak("Conferi os oito sistemas, Murilo, e todos responderam: orçamentos, agenda do salão, gerenciamento, catálogo, cardápio, controle de ponto, painel da equipe e página pessoal. Tudo no ar.", activated);
       } else {
         systemsStatus.textContent = "⚠ " + okList.length + " de 8 responderam às " + when +
           ". Sem resposta: " + failList.join(", ") + ".";
         systemsStatus.className = "systems-status warn";
-        speak("Conferi os sistemas, Murilo: " + okList.length + " de oito responderam. " +
+        summary = okList.length + " de oito sistemas responderam; sem resposta: " + failList.join(", ");
+        if (!opts.silent) speak("Conferi os sistemas, Murilo: " + okList.length + " de oito responderam. " +
           (failList.length === 1 ? "Não respondeu: " : "Não responderam: ") + failList.join(", ") +
           ". Pode ser queda ou só lentidão, confere de novo em instantes.", activated);
       }
+      return summary;
     });
   }
 
@@ -1536,15 +1711,28 @@
           (ultimoResultado ? ". " + ultimoResultado.replace(/\s+/g, " ").slice(0, 180) : "") + ".");
       }
     }
+    var lastAction = "";
+    if (eventos.length){
+      var evLast = eventos[eventos.length - 1];
+      var evTexto = pickField(evLast, ["texto","descricao","descrição","titulo","título","acao","ação","mensagem","detalhe"]);
+      var evQuem = pickField(evLast, ["autor","membro","quem","nome","agente"]);
+      if (evTexto) lastAction = (evQuem ? evQuem + ": " : "") + evTexto;
+    } else if (historico.length){
+      var hTitulo = pickField(historico[0], ["titulo","título","title","nome"]);
+      if (hTitulo) lastAction = hTitulo;
+    }
     if (!lines.length) lines.push("O painel respondeu, mas sem membros, solicitações ou eventos para mostrar.");
     if (!spoken.length) spoken.push("O painel da equipe respondeu, Murilo, mas não veio nenhuma ação registrada para eu resumir.");
-    return {lines:lines, spoken:spoken.join(" ")};
+    return {lines:lines, spoken:spoken.join(" "), last:lastAction};
   }
-  function askTeam(){
-    setState("thinking");
-    showMarques("Consultando o painel da equipe…");
+  function askTeam(opts){
+    opts = opts || {};
+    if (!opts.silent){
+      setState("thinking");
+      showMarques("Consultando o painel da equipe…");
+    }
     teamBox.textContent = "Consultando o painel da equipe…";
-    fetchWithTimeout(TEAM_API + "?acao=dados", {cache:"no-store"}, 20000)
+    return fetchWithTimeout(TEAM_API + "?acao=dados", {cache:"no-store"}, opts.timeout || 20000)
       .then(function(res){
         if (!res.ok) throw new Error("http " + res.status);
         return res.json();
@@ -1552,11 +1740,13 @@
       .then(function(data){
         var summary = teamSummary(data);
         teamBox.textContent = summary.lines.join("\n");
-        speak(summary.spoken, activated);
+        if (!opts.silent) speak(summary.spoken, activated);
+        return summary;
       })
       .catch(function(){
         teamBox.textContent = "Não consegui ler o painel da equipe agora. Confere a internet e tenta de novo, ou abre o Painel da equipe nos Sistemas.";
-        speak("Não consegui ler o painel da equipe agora, Murilo. Confere a internet e tenta de novo em instantes.", activated);
+        if (!opts.silent) speak("Não consegui ler o painel da equipe agora, Murilo. Confere a internet e tenta de novo em instantes.", activated);
+        return null;
       });
   }
   function registerTeamRequest(titulo){
@@ -1801,6 +1991,527 @@
     }
   }
 
+
+  /* ---------- 2) vendas do dia (sem inventar número) ---------- */
+  function salesToday(){
+    var sys = null;
+    SYSTEMS.forEach(function(x){ if (x.id === "gerenciamento") sys = x; });
+    if (sys) window.open(sys.url, "_blank", "noopener");
+    speak("Murilo, eu não invento número: o resumo real de vendas fica dentro do sistema de gerenciamento, protegido pela sua senha, e a demonstração pública usa dados isolados de cada visitante. " +
+          "Abrindo o gerenciamento para você entrar e ver pedidos, total do dia e estoque baixo.", activated);
+  }
+
+  /* ---------- 3) busca na web com fontes (Gemini google_search) ---------- */
+  function renderSources(list){
+    sourcesList.innerHTML = "";
+    if (!list.length){
+      var li0 = document.createElement("li");
+      li0.className = "none";
+      li0.textContent = "A busca respondeu, mas não devolveu fontes para mostrar.";
+      sourcesList.appendChild(li0);
+    } else {
+      list.forEach(function(src){
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = src.uri; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = src.title || src.uri;
+        li.appendChild(a);
+        sourcesList.appendChild(li);
+      });
+    }
+    sourcesBox.classList.add("open");
+  }
+  function askGeminiWeb(question){
+    var key = getKey();
+    setState("thinking");
+    showMarques("Pesquisando na web, Murilo…");
+    sourcesBox.classList.remove("open");
+    var body = {
+      systemInstruction:{parts:[{text:
+        "Você é o Marques, assistente de voz da MRL Marques, criado por Murilo Marques Nogueira. " +
+        "Pesquise na web e responda em português do Brasil, curto e direto (no máximo três frases), porque a resposta será falada. " +
+        "Não inclua endereços nem links na resposta: as fontes aparecem na tela. " +
+        "Nunca use markdown, listas, emojis ou símbolos. Se a busca não trouxer certeza, diga isso com honestidade. " +
+        "Agora é " + new Date().toLocaleString("pt-BR") + "."
+      }]},
+      contents:[{role:"user", parts:[{text:question}]}],
+      tools:[{google_search:{}}],
+      generationConfig:{maxOutputTokens:500, temperature:0.4}
+    };
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/" + SEARCH_MODEL + ":generateContent", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "x-goog-api-key":key},
+      body: JSON.stringify(body)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return {ok:res.ok, status:res.status, data:data};
+      });
+    }).then(function(r){
+      if (!r.ok){
+        var msg = ((r.data && r.data.error && r.data.error.message) || "").toLowerCase();
+        if (/tool|grounding|search/.test(msg)){
+          speak("A busca na web não está disponível para esta chave agora, Murilo. Posso responder sem pesquisar, ou você tenta de novo em instantes.", activated);
+        } else if (r.status === 400 || r.status === 403){
+          speak("Murilo, o cérebro recusou a chave e a busca não saiu. Confira se ela foi colada inteira no botão Cérebro.", activated);
+          toggleBrain(true);
+        } else if (r.status === 429){
+          speak("Bati no limite gratuito do cérebro por agora, Murilo. Espera um pouco e pede a busca de novo.", activated);
+        } else {
+          speak("A busca na web deu erro agora, Murilo. Tenta de novo em instantes.", activated);
+        }
+        return;
+      }
+      var text = "", chunks = [];
+      try{
+        text = r.data.candidates[0].content.parts.map(function(pt){ return pt.text || ""; }).join(" ").trim();
+        chunks = r.data.candidates[0].groundingMetadata.groundingChunks || [];
+      }catch(e){}
+      if (!text){
+        speak("Pesquisei, Murilo, mas não consegui formular uma resposta com o que voltou. Pergunta de outro jeito?", activated);
+        return;
+      }
+      var seen = {}, sources = [];
+      chunks.forEach(function(c){
+        var web = c && c.web;
+        if (web && web.uri && !seen[web.uri]){
+          seen[web.uri] = true;
+          sources.push({title:web.title || web.uri, uri:web.uri});
+        }
+      });
+      renderSources(sources.slice(0, 6));
+      history.push({role:"user", parts:[{text:question}]});
+      history.push({role:"model", parts:[{text:text}]});
+      if (history.length > 12) history = history.slice(history.length - 12);
+      speak(text + (sources.length ? " As fontes estão na tela, Murilo." : ""), activated);
+    }).catch(function(){
+      speak("Sem conexão para pesquisar na web agora, Murilo. Confere a internet e tenta de novo.", activated);
+    });
+  }
+
+  /* ---------- 4) modo apresentação ---------- */
+  function enterPresentation(speakIt){
+    presentationOpen = true;
+    presentationEl.classList.add("open");
+    presentationFullscreen = false;
+    try{
+      if (presentationEl.requestFullscreen){
+        var pr = presentationEl.requestFullscreen();
+        presentationFullscreen = true;
+        if (pr && pr.catch) pr.catch(function(){ presentationFullscreen = false; });
+      }
+    }catch(e){ presentationFullscreen = false; }
+    if (speakIt) speak("Modo apresentação, Murilo. Vitrine aberta: logo, nome e a nossa conversa. Toque na tela ou diga sair da apresentação para voltar.", activated);
+    else showMarques("Modo apresentação aberto, Murilo. Toque na tela ou aperte Esc para sair.");
+  }
+  function exitPresentation(speakIt){
+    if (!presentationOpen) return;
+    presentationOpen = false;
+    presentationEl.classList.remove("open");
+    try{
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    }catch(e){}
+    presentationFullscreen = false;
+    if (speakIt) speak("Saí do modo apresentação, Murilo. De volta ao painel.", activated);
+  }
+  presentationEl.addEventListener("click", function(){ exitPresentation(false); });
+  document.addEventListener("fullscreenchange", function(){
+    if (!document.fullscreenElement && presentationOpen && presentationFullscreen){
+      presentationOpen = false;
+      presentationFullscreen = false;
+      presentationEl.classList.remove("open");
+    }
+  });
+
+  /* ---------- 5) atalhos rápidos (web) ---------- */
+  function renderShortcuts(){
+    var svg = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="#ffc400" stroke-width="1.6"/>' +
+      '<circle cx="12" cy="12" r="2.6" fill="#ffc400"/></svg>';
+    shortcutsEl.innerHTML = "";
+    SYSTEMS.forEach(function(sys){
+      var a = document.createElement("a");
+      a.className = "shortcut"; a.href = sys.url; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = svg + "<span>" + sys.name + "<small>" + sys.desc + "</small></span>";
+      shortcutsEl.appendChild(a);
+    });
+  }
+  function showShortcuts(){
+    try{
+      shortcutsPanel.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+    }catch(e){}
+    shortcutsPanel.classList.add("flash");
+    setTimeout(function(){ shortcutsPanel.classList.remove("flash"); }, 2600);
+    speak("Atalhos na tela, Murilo: seus sistemas, GitHub e WhatsApp em botões grandes. " +
+          "Só lembrando com honestidade: abrir programa instalado no PC quem faz é o PhoneBox no A32; aqui são atalhos web, eu não controlo o computador.", activated);
+  }
+
+  /* ---------- 9) treino de lógica JS ---------- */
+  var LOGIC_BANK = [
+    {level:1, concept:"Variáveis", title:"Trocar dois valores",
+     prompt:"Você tem let a = 5 e let b = 10. Como trocar os valores, para a virar 10 e b virar 5, sem perder nenhum dos dois?",
+     code:"let a = 5;\nlet b = 10;\n// seu código aqui\nconsole.log(a, b); // quer: 10 5",
+     hint:"Guarde um dos valores numa terceira variável antes de sobrescrever.",
+     solution:"let a = 5;\nlet b = 10;\nlet temp = a;\na = b;\nb = temp;\nconsole.log(a, b); // 10 5"},
+    {level:1, concept:"Condição", title:"Maior de idade",
+     prompt:"Crie a variável idade e mostre no console se a pessoa é maior ou menor de idade. Um conceito só: o if com else.",
+     code:"let idade = 17;\n// mostre \"maior de idade\" ou \"menor de idade\"",
+     hint:"Compare idade >= 18 dentro do if; o else cuida do outro caso.",
+     solution:"let idade = 17;\nif (idade >= 18) {\n  console.log(\"maior de idade\");\n} else {\n  console.log(\"menor de idade\");\n}"},
+    {level:1, concept:"Laço for", title:"Contagem de 1 a 5",
+     prompt:"Use um for para mostrar os números de 1 até 5, um por linha no console.",
+     code:"// mostre 1, 2, 3, 4, 5",
+     hint:"O for tem três partes: começo (let i = 1), condição (i <= 5) e passo (i++).",
+     solution:"for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}"},
+    {level:2, concept:"Array e laço", title:"Somar a lista",
+     prompt:"Some todos os números do array precos usando um laço e mostre o total. Nada de reduce por enquanto.",
+     code:"let precos = [2, 4, 6, 8];\n// mostre a soma: 20",
+     hint:"Comece com let soma = 0 e vá somando precos[i] a cada volta do for.",
+     solution:"let precos = [2, 4, 6, 8];\nlet soma = 0;\nfor (let i = 0; i < precos.length; i++) {\n  soma += precos[i];\n}\nconsole.log(soma); // 20"},
+    {level:2, concept:"Função", title:"Função dobro",
+     prompt:"Crie uma função chamada dobro que recebe um número e devolve o dobro dele. Depois teste com dobro(7).",
+     code:"// crie a função dobro\nconsole.log(dobro(7)); // quer: 14",
+     hint:"A palavra return é quem devolve o valor para fora da função.",
+     solution:"function dobro(n) {\n  return n * 2;\n}\nconsole.log(dobro(7)); // 14"},
+    {level:2, concept:"String", title:"Contar as letras",
+     prompt:"Mostre quantas letras tem a palavra guardada em nome, e a mesma palavra toda em maiúsculas.",
+     code:"let nome = \"Marques\";\n// mostre 7 e MARQUES",
+     hint:"Toda string tem .length para o tamanho e .toUpperCase() para maiúsculas.",
+     solution:"let nome = \"Marques\";\nconsole.log(nome.length);        // 7\nconsole.log(nome.toUpperCase()); // MARQUES"},
+    {level:3, concept:"filter", title:"Só os pares",
+     prompt:"A partir do array numeros, crie um novo array só com os números pares, usando filter.",
+     code:"let numeros = [1, 2, 3, 4, 5, 6];\n// quer: [2, 4, 6]",
+     hint:"Um número é par quando n % 2 === 0. O filter mantém quem passar no teste.",
+     solution:"let numeros = [1, 2, 3, 4, 5, 6];\nlet pares = numeros.filter(function(n) {\n  return n % 2 === 0;\n});\nconsole.log(pares); // [2, 4, 6]"},
+    {level:3, concept:"map", title:"Preços com desconto",
+     prompt:"Use map para criar um novo array com cada preço de precos com 10% de desconto.",
+     code:"let precos = [100, 50, 200];\n// quer: [90, 45, 180]",
+     hint:"10% de desconto é multiplicar por 0.9. O map transforma cada item e devolve um array novo.",
+     solution:"let precos = [100, 50, 200];\nlet comDesconto = precos.map(function(p) {\n  return p * 0.9;\n});\nconsole.log(comDesconto); // [90, 45, 180]"},
+    {level:3, concept:"Objeto", title:"Ficha do cliente",
+     prompt:"Crie um objeto cliente com nome e total, e mostre a frase: Cliente Ana, total de 150 reais. Use os dados do objeto na frase.",
+     code:"// crie o objeto cliente\n// mostre: Cliente Ana, total de 150 reais",
+     hint:"Objeto usa chaves e dois pontos: { nome: \"Ana\", total: 150 }. Acesse com cliente.nome.",
+     solution:"let cliente = { nome: \"Ana\", total: 150 };\nconsole.log(\"Cliente \" + cliente.nome + \", total de \" + cliente.total + \" reais\");"},
+    {level:4, concept:"reduce", title:"Total dos pedidos",
+     prompt:"Some o valor de todos os pedidos usando reduce, partindo de zero.",
+     code:"let pedidos = [\n  { valor: 80 },\n  { valor: 120 },\n  { valor: 50 }\n];\n// quer: 250",
+     hint:"O reduce recebe (acumulador, item) e o valor inicial 0 no segundo argumento.",
+     solution:"let pedidos = [{ valor: 80 }, { valor: 120 }, { valor: 50 }];\nlet total = pedidos.reduce(function(soma, pedido) {\n  return soma + pedido.valor;\n}, 0);\nconsole.log(total); // 250"},
+    {level:4, concept:"Laço e comparação", title:"Maior número da lista",
+     prompt:"Encontre o maior número do array valores sem usar Math.max, só com laço e comparação.",
+     code:"let valores = [3, 17, 8, 42, 15];\n// quer: 42",
+     hint:"Comece supondo que o primeiro é o maior e troque sempre que achar um maior que ele.",
+     solution:"let valores = [3, 17, 8, 42, 15];\nlet maior = valores[0];\nfor (let i = 1; i < valores.length; i++) {\n  if (valores[i] > maior) maior = valores[i];\n}\nconsole.log(maior); // 42"},
+    {level:4, concept:"Objeto contador", title:"Contar ocorrências",
+     prompt:"Conte quantas vezes cada letra aparece na palavra \"banana\" e mostre o objeto com a contagem.",
+     code:"let palavra = \"banana\";\n// quer: { b: 1, a: 3, n: 2 }",
+     hint:"Para cada letra: contagem[letra] = (contagem[letra] || 0) + 1.",
+     solution:"let palavra = \"banana\";\nlet contagem = {};\nfor (let i = 0; i < palavra.length; i++) {\n  let letra = palavra[i];\n  contagem[letra] = (contagem[letra] || 0) + 1;\n}\nconsole.log(contagem); // { b: 1, a: 3, n: 2 }"}
+  ];
+  function logicPool(){
+    return LOGIC_BANK.filter(function(c){ return c.level === logicState.level; });
+  }
+  function saveLogicState(){ saveJSON(LOGIC_STORE, logicState); }
+  function loadLogicState(){
+    var saved = loadJSON(LOGIC_STORE, null);
+    if (saved && typeof saved.level === "number"){
+      logicState.level = Math.min(4, Math.max(1, saved.level));
+      logicState.index = typeof saved.index === "number" ? saved.index : 0;
+    }
+    renderLogic();
+  }
+  function renderLogic(){
+    logicBody.innerHTML = "";
+    var meta = document.createElement("div");
+    meta.className = "logic-meta";
+    if (!logicCurrent){
+      meta.textContent = "Nível " + logicState.level + " de 4";
+      var p = document.createElement("p");
+      p.className = "logic-prompt";
+      p.textContent = "Nenhum desafio na tela. Diga “desafio de lógica” e eu mando um, um conceito só por vez.";
+      logicBody.appendChild(meta);
+      logicBody.appendChild(p);
+      return;
+    }
+    meta.textContent = "Nível " + logicCurrent.level + " · " + logicCurrent.concept;
+    var title = document.createElement("p");
+    title.className = "logic-title";
+    title.textContent = logicCurrent.title;
+    var prompt = document.createElement("p");
+    prompt.className = "logic-prompt";
+    prompt.textContent = logicCurrent.prompt;
+    logicBody.appendChild(meta);
+    logicBody.appendChild(title);
+    logicBody.appendChild(prompt);
+    if (logicCurrent.code){
+      var pre = document.createElement("pre");
+      pre.className = "logic-code";
+      pre.textContent = logicCurrent.code;
+      logicBody.appendChild(pre);
+    }
+  }
+  function startLogic(opts){
+    opts = opts || {};
+    var pool = logicPool();
+    if (!pool.length) pool = LOGIC_BANK;
+    if (opts.advance) logicState.index = (logicState.index + 1) % pool.length;
+    if (logicState.index >= pool.length) logicState.index = 0;
+    logicCurrent = pool[logicState.index];
+    saveLogicState();
+    logicHintBox.classList.remove("open");
+    logicSolutionBox.classList.remove("open");
+    renderLogic();
+    try{
+      $("logicPanel").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+    }catch(e){}
+    speak((opts.prefix || "") + "Desafio de lógica, nível " + logicCurrent.level + ", conceito: " +
+          logicCurrent.concept + ". " + logicCurrent.title + ". " + logicCurrent.prompt +
+          " O código de partida está na tela. Diga dica se travar, ou mostra a solução quando quiser conferir.", activated);
+  }
+  function logicHint(){
+    if (!logicCurrent){
+      speak("Ainda não tem desafio na tela, Murilo. Diga desafio de lógica que eu mando um.", activated);
+      return;
+    }
+    logicHintText.textContent = logicCurrent.hint;
+    logicHintBox.classList.add("open");
+    speak("Dica, Murilo: " + logicCurrent.hint, activated);
+  }
+  function logicSolution(){
+    if (!logicCurrent){
+      speak("Ainda não tem desafio na tela, Murilo. Diga desafio de lógica que eu mando um.", activated);
+      return;
+    }
+    logicSolutionText.textContent = logicCurrent.solution;
+    logicSolutionBox.classList.add("open");
+    speak("Solução na tela, Murilo. Confere com calma e, quando quiser, diga próximo desafio.", activated);
+  }
+  function logicEasy(){
+    if (logicState.level < 4){
+      logicState.level++;
+      logicState.index = 0;
+      startLogic({prefix:"Boa, Murilo. Subindo para o nível " + logicState.level + ". "});
+    } else {
+      startLogic({advance:true, prefix:"Você já está no nível máximo, Murilo. "});
+    }
+  }
+  function logicHard(){
+    if (logicState.level > 1){
+      logicState.level--;
+      logicState.index = 0;
+      startLogic({prefix:"Sem problema, Murilo. Descendo para o nível " + logicState.level + " para firmar a base. "});
+    } else {
+      startLogic({advance:true, prefix:"Você já está no nível inicial, Murilo. Outro do mesmo nível: "});
+    }
+  }
+
+  /* ---------- 12) modo foco (pomodoro) ---------- */
+  function formatClock(ms){
+    var totalSec = Math.max(0, Math.ceil(ms / 1000));
+    var h = Math.floor(totalSec / 3600);
+    var m = Math.floor((totalSec % 3600) / 60);
+    var sec = totalSec % 60;
+    function pad(x){ return (x < 10 ? "0" : "") + x; }
+    return h > 0 ? h + ":" + pad(m) + ":" + pad(sec) : pad(m) + ":" + pad(sec);
+  }
+  function focusRemaining(){
+    if (focus.running && !focus.paused) return Math.max(0, focus.endAt - Date.now());
+    return focus.remainingMs;
+  }
+  function renderFocus(){
+    var remaining = focusRemaining();
+    focusTimerEl.textContent = formatClock(remaining);
+    var elapsed = focus.totalMs > 0 ? (1 - remaining / focus.totalMs) * 100 : 0;
+    focusBarFill.style.width = Math.min(100, Math.max(0, elapsed)) + "%";
+    focusPauseBtn.textContent = focus.paused ? "Continuar" : "Pausar";
+    if (focus.running && !focus.paused){
+      var ends = new Date(focus.endAt).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+      focusLabel.textContent = "Foco em andamento · termina às " + ends;
+    } else if (focus.running && focus.paused){
+      focusLabel.textContent = "Foco pausado";
+    }
+  }
+  function finishFocus(){
+    focus.running = false;
+    focus.paused = false;
+    focus.remainingMs = 0;
+    focusLabel.textContent = "Foco concluído ✓";
+    renderFocus();
+    try{
+      if ("Notification" in window && Notification.permission === "granted"){
+        new Notification("Marques — modo foco", {body:"Tempo de foco concluído, Murilo."});
+      }
+    }catch(e){}
+    speak("Tempo de foco concluído, Murilo. Levanta, respira e toma uma água. Quando quiser, diga modo foco de novo.", activated);
+  }
+  function focusTick(){
+    if (!focus.running) return;
+    if (!focus.paused && focusRemaining() <= 0){ finishFocus(); return; }
+    renderFocus();
+    if (state === "idle") setState("focus");
+  }
+  setInterval(focusTick, 500);
+  function startFocus(minutes){
+    minutes = Math.min(180, Math.max(1, Math.round(minutes || 25)));
+    focus.totalMs = minutes * 60000;
+    focus.remainingMs = focus.totalMs;
+    focus.endAt = Date.now() + focus.totalMs;
+    focus.running = true;
+    focus.paused = false;
+    renderFocus();
+    requestNotifications().then(refreshNotifBtn);
+    try{
+      focusPanel.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+    }catch(e){}
+    speak("Modo foco iniciado, Murilo: " + minutes + (minutes === 1 ? " minuto" : " minutos") +
+          " de concentração. A contagem está na tela e eu aviso quando acabar.", activated);
+  }
+  function pauseFocus(){
+    if (!focus.running){
+      speak("Não tem foco rodando agora, Murilo. Diga modo foco de 25 minutos para começar.", activated);
+      return;
+    }
+    if (focus.paused){
+      focus.paused = false;
+      focus.endAt = Date.now() + focus.remainingMs;
+      renderFocus();
+      speak("Foco retomado, Murilo. Restam " + formatClock(focus.remainingMs) + ".", activated);
+    } else {
+      focus.remainingMs = focusRemaining();
+      focus.paused = true;
+      renderFocus();
+      if (state === "focus") setState("idle");
+      speak("Foco pausado, Murilo. Restam " + formatClock(focus.remainingMs) + ". Diga continua o foco para retomar.", activated);
+    }
+  }
+  function cancelFocus(speakIt){
+    if (!focus.running){
+      if (speakIt) speak("Não tem foco rodando para cancelar, Murilo.", activated);
+      return;
+    }
+    focus.running = false;
+    focus.paused = false;
+    focus.remainingMs = focus.totalMs;
+    focusLabel.textContent = "Foco cancelado";
+    renderFocus();
+    if (state === "focus") setState("idle");
+    if (speakIt) speak("Modo foco cancelado, Murilo.", activated);
+  }
+
+  /* ---------- 11) tradução e revisão ---------- */
+  function askGeminiText(kind, langLabel, text){
+    var key = getKey();
+    var isTranslation = kind === "traducao";
+    setState("thinking");
+    showMarques(isTranslation ? "Traduzindo para " + langLabel + ", Murilo…" : "Revisando o texto, Murilo…");
+    var instruction = isTranslation
+      ? "Traduza o texto do usuário para " + langLabel + ", mantendo o tom e o sentido. " +
+        "Responda somente com a tradução completa, sem explicações, sem aspas em volta e sem markdown."
+      : "Revise o texto do usuário em português do Brasil: corrija ortografia, acentuação, pontuação e concordância, " +
+        "mantendo o tom e o sentido originais. Responda somente com o texto corrigido completo, sem explicações e sem markdown.";
+    var body = {
+      systemInstruction:{parts:[{text:"Você é o Marques, assistente da MRL Marques. " + instruction}]},
+      contents:[{role:"user", parts:[{text:text}]}],
+      generationConfig:{maxOutputTokens:1024, temperature:0.2}
+    };
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "x-goog-api-key":key},
+      body: JSON.stringify(body)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return {ok:res.ok, status:res.status, data:data};
+      });
+    }).then(function(r){
+      if (!r.ok){
+        if (r.status === 400 || r.status === 403){
+          speak("Murilo, o cérebro recusou a chave. Confira se ela foi colada inteira no botão Cérebro.", activated);
+          toggleBrain(true);
+        } else if (r.status === 429){
+          speak("Bati no limite gratuito do cérebro por agora, Murilo. Espera um pouco e pede de novo.", activated);
+        } else {
+          speak("O cérebro deu erro agora, Murilo. Tenta de novo em instantes.", activated);
+        }
+        return;
+      }
+      var result = "";
+      try{
+        result = r.data.candidates[0].content.parts.map(function(pt){ return pt.text || ""; }).join("\n").trim();
+      }catch(e){}
+      if (!result){
+        speak("Não consegui " + (isTranslation ? "traduzir" : "revisar") + " agora, Murilo. Manda o texto de novo, depois dos dois pontos.", activated);
+        return;
+      }
+      lastCode = {
+        code: result,
+        filename: isTranslation ? "traducao.txt" : "texto-corrigido.txt",
+        label: isTranslation ? "Tradução para " + langLabel : "Texto revisado",
+        summary: isTranslation ? "Tradução completa, pronta para copiar." : "Texto corrigido completo, pronto para copiar.",
+        copyLabel: "Copiar texto",
+        downloadLabel: "Baixar texto"
+      };
+      renderLastCode();
+      setCodeMsg("");
+      openCodeBox();
+      speak((isTranslation ? "Tradução pronta na tela, Murilo" : "Texto revisado e pronto na tela, Murilo") +
+            ", no bloco para copiar ou baixar.", activated);
+    }).catch(function(){
+      speak("Sem conexão com o cérebro agora, Murilo. Confere a internet e tenta de novo.", activated);
+    });
+  }
+
+  /* ---------- 10) resumo do dia ---------- */
+  function dailySummary(withGreeting){
+    setState("thinking");
+    showMarques("Preparando seu resumo do dia, Murilo…");
+    var today = new Date().toDateString();
+    var todays = reminders.filter(function(r){
+      return new Date(r.at).toDateString() === today;
+    }).sort(function(a, b){ return a.at - b.at; });
+    var remindersPart = todays.length
+      ? "Você tem " + todays.length + (todays.length === 1 ? " lembrete hoje: " : " lembretes hoje: ") +
+        todays.slice(0, 3).map(function(r){
+          return r.text + " às " + new Date(r.at).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+        }).join("; ") + "."
+      : "Nenhum lembrete para hoje.";
+    var done = false;
+    function finish(systemsPart, teamPart){
+      if (done) return;
+      done = true;
+      var parts = [];
+      parts.push(withGreeting
+        ? greeting() + ", Murilo. Marques ativado. Enquanto o mundo continua girando, nós continuamos construindo."
+        : "Resumo do dia, Murilo.");
+      parts.push(remindersPart);
+      if (systemsPart) parts.push("Nos sistemas: " + systemsPart + ".");
+      if (teamPart) parts.push("Última ação da equipe: " + teamPart.replace(/\s+/g, " ").slice(0, 180) + ".");
+      if (withGreeting) parts.push(SR ? "Pode falar." : "Escreva seu comando abaixo.");
+      speak(parts.join(" "), activated);
+    }
+    var timeout = new Promise(function(resolve){
+      setTimeout(function(){ resolve([null, null]); }, 11000);
+    });
+    Promise.race([
+      Promise.all([
+        checkSystems({silent:true}).catch(function(){ return null; }),
+        askTeam({silent:true, timeout:8000}).catch(function(){ return null; })
+      ]),
+      timeout
+    ]).then(function(results){
+      var team = results[1];
+      finish(results[0], team && team.last ? team.last : null);
+    }).catch(function(){ finish(null, null); });
+  }
+
   /* ---------- comandos locais ---------- */
   function norm(s){
     return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
@@ -1831,8 +2542,134 @@
 
     if (!n){ speak("Pois não, Murilo. O que você precisa?", activated); return; }
 
+    /* 4) modo apresentação */
+    if (/(sair|sai|fecha|fechar|encerra|encerrar).*(apresentacao)/.test(n)){
+      exitPresentation(true);
+      return;
+    }
+    if (/(modo apresentacao|apresentacao)/.test(n)){
+      enterPresentation(true);
+      return;
+    }
+
+    /* 12) modo foco */
+    if (/(cancela|cancelar|para|parar|encerra|encerrar|sai|sair).*(foco|pomodoro)/.test(n)){
+      cancelFocus(true);
+      return;
+    }
+    if (/(pausa|pausar|continua|continuar|retoma|retomar).*(foco|pomodoro)/.test(n) ||
+        (focus.running && /^(pausa|pausar|continua|continuar|retoma|retomar)$/.test(n))){
+      pauseFocus();
+      return;
+    }
+    if (/(modo foco|pomodoro|foco de|inicia.*foco|comeca.*foco|quero focar)/.test(n)){
+      var focusMins = null;
+      var fm = /(\d{1,3})\s*(minutos|min|m)\b/.exec(n) || /\bde\s+(\d{1,3})\b/.exec(n);
+      if (fm) focusMins = parseInt(fm[1], 10);
+      if (!focusMins){
+        var wordMins = [["quarenta e cinco",45],["vinte e cinco",25],["cinquenta",50],
+                        ["quarenta",40],["trinta",30],["vinte",20],["quinze",15],
+                        ["sessenta",60],["dez",10],["cinco",5]];
+        for (var wi = 0; wi < wordMins.length; wi++){
+          if (n.indexOf(wordMins[wi][0]) !== -1){ focusMins = wordMins[wi][1]; break; }
+        }
+      }
+      startFocus(focusMins || 25);
+      return;
+    }
+
+    /* 9) treino de lógica JS */
+    if (/(esta|ta|ficou|muito)\s+(muito\s+)?facil/.test(n) || n === "facil"){
+      logicEasy();
+      return;
+    }
+    if (/(esta|ta|ficou|muito)\s+(muito\s+)?dificil/.test(n)){
+      logicHard();
+      return;
+    }
+    if (/(mostra|mostrar|mostre|revela|qual).*(solucao|resposta)/.test(n) || n === "solucao"){
+      logicSolution();
+      return;
+    }
+    if (/\bdica\b/.test(n)){
+      logicHint();
+      return;
+    }
+    if (/(desafio de logica|treino de logica|desafio js|desafio javascript|proximo desafio|outro desafio|novo desafio|desafio)/.test(n)){
+      startLogic({advance: !!logicCurrent});
+      return;
+    }
+
+    /* 5) atalhos rápidos */
+    if (/\batalhos?\b/.test(n)){
+      showShortcuts();
+      return;
+    }
+
+    /* 2) vendas do dia */
+    if (/(vendas|faturamento|quanto vendi|pedidos de hoje|estoque baixo)/.test(n)){
+      salesToday();
+      return;
+    }
+
+    /* 10) resumo do dia */
+    if (/(resumo do dia|como esta meu dia|meu resumo)/.test(n)){
+      dailySummary(false);
+      return;
+    }
+
+    /* 11) tradução e revisão */
+    var langLabels = {ingles:"inglês", espanhol:"espanhol", frances:"francês", alemao:"alemão",
+      italiano:"italiano", portugues:"português", japones:"japonês", chines:"chinês",
+      coreano:"coreano", russo:"russo", holandes:"holandês"};
+    var trMatch = /tradu[zc](?:ir|a|ao)?\s+(?:para|pro|pra|em)\s+(ingl[eê]s|espanhol|franc[eê]s|alem[aã]o|italiano|portugu[eê]s|japon[eê]s|chin[eê]s|coreano|russo|holand[eê]s)\s*[:\-]?\s*([\s\S]*)$/i.exec(raw) ||
+                  /tradu[zc](?:ir|a|ao)?\s*[:\-]\s*([\s\S]+)$/i.exec(raw);
+    if (trMatch){
+      var trLang = trMatch.length > 2 && trMatch[2] !== undefined && langLabels[norm(trMatch[1] || "")]
+        ? langLabels[norm(trMatch[1])] : "inglês";
+      var trText = (trMatch.length > 2 && langLabels[norm(trMatch[1] || "")] ? trMatch[2] : trMatch[1] || "").trim();
+      if (!trText){
+        speak("Traduzir o quê, Murilo? Diz assim: traduz para inglês, dois pontos, e o texto.", activated);
+        return;
+      }
+      if (!getKey()){
+        speak("A tradução precisa do cérebro conectado, Murilo. Toque no botão Cérebro e cole sua chave gratuita do Gemini.", false);
+        toggleBrain(true);
+        return;
+      }
+      askGeminiText("traducao", trLang, trText);
+      return;
+    }
+    var revMatch = /(?:corrige|corrigir|revisa|revisar|revis[aã]o)(?:\s+(?:esse|este|o|a))?\s*(?:texto|frase|mensagem)?\s*[:\-]\s*([\s\S]+)$/i.exec(raw) ||
+                   /(?:corrige|revisa)\s+(?:esse|este|o)\s+texto\s+([\s\S]+)$/i.exec(raw);
+    if (revMatch){
+      if (!getKey()){
+        speak("A revisão de texto precisa do cérebro conectado, Murilo. Toque no botão Cérebro e cole sua chave gratuita do Gemini.", false);
+        toggleBrain(true);
+        return;
+      }
+      askGeminiText("revisao", "", revMatch[1].trim());
+      return;
+    }
+
+    /* 3) busca na web: pedido explícito ou fato atual */
+    var wantsWeb = /(pesquisa|pesquisar|busca|buscar|procura|procurar).*(web|internet|google|online)/.test(n) ||
+                   /^(pesquisa|procura)\b/.test(n) ||
+                   /^busca (na|no|sobre)\b/.test(n) ||
+                   /(noticias|noticia de hoje|ultimas noticias|clima|previsao do tempo|cotacao|dolar hoje|preco atual|resultado do jogo|quem ganhou|o que aconteceu hoje|aconteceu hoje)/.test(n);
+    if (wantsWeb && !(/equipe/.test(n) && !/(web|internet|google)/.test(n))){
+      if (!getKey()){
+        speak("A busca na web precisa do cérebro conectado, Murilo. Toque no botão Cérebro e cole sua chave gratuita do Gemini, aí eu pesquiso e mostro as fontes na tela.", false);
+        toggleBrain(true);
+        return;
+      }
+      askGeminiWeb(raw);
+      return;
+    }
+
     /* parar / desativar */
     if (/^(parar|para|silencio|cala a boca|desativar|desliga|tchau|ate mais)\b/.test(n)){
+      exitPresentation(false);
       activated = false;
       activateBtn.textContent = "Ativar";
       speak("Entendido, Murilo. Marques em espera. É só me ativar de novo.", false);
@@ -1940,13 +2777,14 @@
     /* quem é você */
     if (/(quem e voce|seu nome|como voce se chama|o que voce e)/.test(n)){
       speak("Sou o Marques, assistente da MRL Marques, criado por você, Murilo. " +
-            "Lembro do que você me pede, confiro seus sistemas, acompanho a equipe multi-IA, guardo lembretes e, com o cérebro conectado, respondo o que você perguntar.", activated);
+            "Lembro do que você me pede, confiro seus sistemas, acompanho a equipe multi-IA, guardo lembretes, treino lógica com você, seguro seu modo foco e, com o cérebro conectado, pesquiso na web com fontes e respondo o que você perguntar.", activated);
       return;
     }
     /* ajuda */
     if (/(o que voce sabe|o que voce faz|ajuda|comandos|suas funcoes)/.test(n)){
-      speak("Posso abrir e conferir seus oito sistemas, lembrar fatos que você me pedir, contar o que a equipe multi-IA fez, registrar solicitação no painel e guardar lembretes com horário. " +
-            "Também falo as horas e a data. E com o cérebro conectado no botão Cérebro, respondo perguntas abertas com a nossa conversa em mente e crio código na tela, pronto para copiar ou baixar.", activated);
+      speak("Posso abrir e conferir seus oito sistemas, lembrar fatos, contar o que a equipe multi-IA fez, registrar solicitação no painel, guardar lembretes, mostrar atalhos rápidos, entrar no modo apresentação, treinar lógica em JavaScript, segurar o modo foco e resumir seu dia ao ativar. " +
+            "Nas vendas eu não invento número: abro o gerenciamento para você ver o resumo real com sua senha. " +
+            "E com o cérebro conectado no botão Cérebro, pesquiso na web mostrando as fontes, traduzo e reviso textos na tela, respondo perguntas abertas e crio código pronto para copiar ou baixar.", activated);
       return;
     }
     /* status do cérebro */
@@ -1981,10 +2819,7 @@
   function activate(){
     activated = true;
     activateBtn.textContent = "Ativado ✓";
-    speak(greeting() + ", Murilo. Marques ativado. " +
-          "Enquanto o mundo continua girando, nós continuamos construindo. " +
-          (SR ? "Pode falar." : "Escreva seu comando abaixo."),
-          true);
+    dailySummary(true);
   }
   activateBtn.addEventListener("click", activate);
   micBtn.addEventListener("click", function(){
@@ -2061,6 +2896,44 @@
     });
   });
 
+  $("presentationBtn").addEventListener("click", function(){
+    enterPresentation(false);
+  });
+  $("logicNewBtn").addEventListener("click", function(){
+    activated = true; activateBtn.textContent = "Ativado ✓";
+    startLogic({advance: !!logicCurrent});
+  });
+  $("logicHintBtn").addEventListener("click", function(){
+    activated = true; activateBtn.textContent = "Ativado ✓";
+    logicHint();
+  });
+  $("logicSolutionBtn").addEventListener("click", function(){
+    activated = true; activateBtn.textContent = "Ativado ✓";
+    logicSolution();
+  });
+  $("logicEasyBtn").addEventListener("click", function(){
+    activated = true; activateBtn.textContent = "Ativado ✓";
+    logicEasy();
+  });
+  var focusPresetBtns = document.querySelectorAll("[data-focus-min]");
+  for (var fbi = 0; fbi < focusPresetBtns.length; fbi++){
+    focusPresetBtns[fbi].addEventListener("click", function(){
+      activated = true; activateBtn.textContent = "Ativado ✓";
+      startFocus(parseInt(this.getAttribute("data-focus-min"), 10));
+    });
+  }
+  focusPauseBtn.addEventListener("click", function(){
+    activated = true; activateBtn.textContent = "Ativado ✓";
+    pauseFocus();
+  });
+  $("focusCancelBtn").addEventListener("click", function(){
+    activated = true; activateBtn.textContent = "Ativado ✓";
+    cancelFocus(true);
+  });
+
+  renderShortcuts();
+  loadLogicState();
+  renderFocus();
   initMemoryAndReminders();
   refreshBrainUI();
   refreshVoiceSelect();
@@ -2113,6 +2986,7 @@
     if (state === "listening"){ amp = 0.55 + 0.45 * Math.sin(t * 5.2); speedMul = 2.2; glow = 0.95; }
     else if (state === "speaking"){ amp = 0.5 + 0.5 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 2.7)); speedMul = 1.6; glow = 1; }
     else if (state === "thinking"){ amp = 0.35 + 0.3 * Math.sin(t * 9); speedMul = 4.2; glow = 0.8; }
+    else if (state === "focus"){ amp = 0.4 + 0.25 * Math.sin(t * 2.2); speedMul = 1.1; glow = 0.85; }
     else { amp = 0.22 + 0.14 * Math.sin(t * 1.4); speedMul = 0.7; glow = 0.55; }
     if (reduced){ amp = 0.3; speedMul = 0.15; }
 
