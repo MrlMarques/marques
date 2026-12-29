@@ -81,6 +81,29 @@
   .bubble p{margin:0;font-size:15px;line-height:1.55;word-wrap:break-word}
   .bubble p.empty{color:var(--faint)}
 
+  /* modo código */
+  .code-box{display:none;margin-top:12px;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.45);min-width:0}
+  .code-box.open{display:block}
+  .code-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .code-file{font-size:13px;font-weight:700;color:var(--gold2);word-break:break-all}
+  .code-lang{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+  .code-summary{margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--muted)}
+  .code-summary:empty{display:none}
+  .code-box pre{
+    margin:0;max-width:100%;max-height:min(52vh,520px);overflow:auto;
+    border:1px solid var(--line);border-radius:10px;background:#050505;
+    padding:14px;font-family:inherit;font-size:12.5px;line-height:1.6;color:var(--text);
+    tab-size:2;-webkit-overflow-scrolling:touch
+  }
+  .code-box pre:focus{outline:1px solid var(--gold-dim);outline-offset:2px}
+  .code-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .code-actions .btn{flex:1 1 auto}
+  .code-actions .btn:disabled{opacity:.45;cursor:default}
+  .code-msg{margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .code-msg:empty{display:none}
+  .code-msg.ok{color:var(--ok)}
+  .code-msg.warn{color:var(--gold2)}
+
   .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .controls .btn{flex:1 1 auto}
   form.ask{display:flex;gap:10px;margin-top:12px}
@@ -221,7 +244,7 @@
   <section class="panel brain" id="brainPanel" aria-label="Configuração do cérebro">
     <h2>Cérebro — chave do Gemini</h2>
     <div class="state-box warn" id="brainStateBox" role="status">Sem chave — usando a voz do aparelho (feminina no iPhone). Cole sua chave gratuita do Gemini para a voz masculina.</div>
-    <p>Cole a sua chave gratuita do Gemini para o Marques responder perguntas abertas e falar com <b>voz masculina</b>. A chave fica <b>só neste aparelho</b>, nunca sai daqui além de falar com o Google. Sem chave, ele já abre seus sistemas, fala as horas e a data — mas com a voz do aparelho.</p>
+    <p>Cole a sua chave gratuita do Gemini para o Marques responder perguntas abertas, <b>criar código na tela</b> para copiar ou baixar e falar com <b>voz masculina</b>. A chave fica <b>só neste aparelho</b>, nunca sai daqui além de falar com o Google. Sem chave, ele já abre seus sistemas, fala as horas e a data — mas com a voz do aparelho.</p>
     <form id="brainForm">
       <input id="keyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole a chave do Gemini aqui" aria-label="Chave do Gemini" />
       <button class="btn primary" type="submit">Salvar</button>
@@ -263,6 +286,21 @@
           <p id="marquesText" class="empty">Aguardando ativação.</p>
         </div>
 
+        <div class="code-box" id="codeBox" aria-label="Código gerado pelo Marques">
+          <div class="code-head">
+            <span class="code-file" id="codeFile">codigo.txt</span>
+            <span class="code-lang" id="codeLang"></span>
+          </div>
+          <p class="code-summary" id="codeSummary"></p>
+          <pre id="codePre" tabindex="0" aria-label="Código completo, rolável"><code id="codeText"></code></pre>
+          <div class="code-actions">
+            <button class="btn primary" id="copyCodeBtn" type="button">Copiar código</button>
+            <button class="btn" id="downloadCodeBtn" type="button">Baixar arquivo</button>
+            <button class="btn" id="closeCodeBtn" type="button">Fechar</button>
+          </div>
+          <div class="code-msg" id="codeMsg" role="status"></div>
+        </div>
+
         <div class="controls">
           <button class="btn primary" id="micBtn" type="button">🎙 Ouvir</button>
           <button class="btn" id="stopBtn" type="button">Parar</button>
@@ -273,7 +311,7 @@
                  placeholder="Escreva: Marques, abre os orçamentos" aria-label="Escrever comando ou pergunta" />
           <button class="btn primary" type="submit">Enviar</button>
         </form>
-        <p class="hint" id="voiceHint">Diga <b>“Marques, abre o catálogo”</b>, <b>“que horas são?”</b> ou faça uma pergunta aberta com o cérebro conectado.</p>
+        <p class="hint" id="voiceHint">Diga <b>“Marques, abre o catálogo”</b>, <b>“que horas são?”</b> ou, com o cérebro conectado, peça <b>“cria um script em Apps Script”</b> — o código aparece na tela para copiar ou baixar.</p>
       </div>
 
       <div class="panel" aria-label="Comandos de exemplo">
@@ -288,7 +326,7 @@
     </section>
   </main>
 
-  <footer>MRL Marques <span>◆</span> Marques v0.1 — protótipo</footer>
+  <footer>MRL Marques <span>◆</span> Marques v0.2 — protótipo</footer>
 </div>
 
 <script>
@@ -311,7 +349,8 @@
   var EXAMPLES = [
     "Que horas são?","Que dia é hoje?","Quem é você?",
     "Marques, abre os orçamentos","Abre a agenda do salão",
-    "Abre o painel da equipe","Abre o WhatsApp","O que você sabe fazer?"
+    "Abre o painel da equipe","Abre o WhatsApp",
+    "Marques, cria um script em Apps Script","O que você sabe fazer?"
   ];
   var KEY_STORE = "mrl-marques-gemini-key";
   var VOICE_STORE = "mrl-marques-voice-name";
@@ -327,7 +366,11 @@
       brainBtn=$("brainBtn"), brainPanel=$("brainPanel"), brainDot=$("brainDot"),
       brainMsg=$("brainMsg"), keyInput=$("keyInput"), voiceHint=$("voiceHint"),
       voiceSelect=$("voiceSelect"), voiceMsg=$("voiceMsg"),
-      brainStateBox=$("brainStateBox"), voiceAlert=$("voiceAlert");
+      brainStateBox=$("brainStateBox"), voiceAlert=$("voiceAlert"),
+      codeBox=$("codeBox"), codeFile=$("codeFile"), codeLang=$("codeLang"),
+      codeSummary=$("codeSummary"), codePre=$("codePre"), codeText=$("codeText"),
+      copyCodeBtn=$("copyCodeBtn"), downloadCodeBtn=$("downloadCodeBtn"),
+      closeCodeBtn=$("closeCodeBtn"), codeMsg=$("codeMsg");
 
   /* ---------- estado ---------- */
   var state = "idle";            // idle | listening | thinking | speaking
@@ -337,6 +380,7 @@
   var speakSeq = 0;
   var memoryKey = "";            // cópia da chave nesta sessão (se o armazenamento falhar)
   var keyPersisted = true;       // a chave conseguiu ficar salva neste aparelho?
+  var lastCode = null;           // último código gerado {code, filename, label, summary}
 
   var STATE_LABEL = {idle:"Em espera", listening:"Ouvindo…", thinking:"Pensando…", speaking:"Falando…"};
 
@@ -850,6 +894,275 @@
     });
   }
 
+  /* ---------- modo código ---------- */
+  /* pedido de criar/enviar código ou script (texto já normalizado, sem acento) */
+  function isCodeRequest(n){
+    if (/\bmodo codigo\b/.test(n)) return true;
+    var hasNoun = /\b(codigo|script|snippet)\b/.test(n);
+    var hasLang = /\b(apps script|javascript|java script|typescript|python|html|css|nodejs|node js|sql|json)\b/.test(n);
+    var hasCreate = /\b(cria|criar|crie|gera|gerar|gere|escreve|escrever|escreva|monta|montar|monte|desenvolve|desenvolver|programar|programe|manda|mandar|mande|envia|enviar|envie|passa|passar|passe|mostra|mostrar|mostre|ajusta|ajustar|altera|alterar|corrige|corrigir|adiciona|adicionar|remove|remover|muda|mudar|atualiza|atualizar|melhora|melhorar|refatora|refatorar|converte|converter|traduz|traduzir)\b/.test(n)
+      || /\b(faz|fazer|faca)\s+(um|uma|o|a|em|pra|para)\b/.test(n);
+    var wantsOne = /\b(quero|preciso)\b.*\b(um|uma)\s+(codigo|script|programa|funcao|arquivo|pagina|site)\b/.test(n);
+    var hasThing = /\b(programa|funcao|arquivo|pagina|site)\b/.test(n);
+    var strongCreate = /\b(cria|criar|crie|gera|gerar|gere|monta|montar|monte|desenvolve|desenvolver|escreve|escrever|escreva)\b/.test(n)
+      || /\b(faz|fazer|faca)\s+(um|uma|o|a|em|pra|para)\b/.test(n);
+    if (hasNoun && hasLang) return true;
+    if ((hasNoun || hasLang) && hasCreate) return true;
+    if (wantsOne) return true;
+    if (hasThing && strongCreate) return true;
+    if (/^(um|uma|o|a)?\s?(codigo|script)\b/.test(n)) return true;
+    return false;
+  }
+  /* ajuste no código que já está na tela: "adiciona um botão nele" */
+  function isCodeAdjustment(n){
+    return /\b(ajusta|ajustar|altera|alterar|corrige|corrigir|adiciona|adicionar|remove|remover|muda|mudar|atualiza|atualizar|melhora|melhorar|refatora|refatorar|troca|trocar|coloca|colocar|tira|tirar)\b/.test(n)
+      && /\b(nele|nesse|nessa|esse|essa|isso|ai|ele|ela)\b/.test(n);
+  }
+
+  function parseCodeResponse(text){
+    var resumo = "", linguagem = "", arquivo = "", m;
+    m = /^RESUMO:\s*(.+)$/im.exec(text);   if (m) resumo = m[1].trim();
+    m = /^LINGUAGEM:\s*(.+)$/im.exec(text); if (m) linguagem = m[1].trim();
+    m = /^ARQUIVO:\s*(.+)$/im.exec(text);   if (m) arquivo = m[1].trim();
+    var fences = [], fenceLang = "", fm;
+    var re = /```([A-Za-z0-9_+-]*)\s*\n([\s\S]*?)```/g;
+    while ((fm = re.exec(text)) !== null){
+      if (!fenceLang && fm[1]) fenceLang = fm[1];
+      fences.push(fm[2].replace(/\s+$/, ""));
+    }
+    var code, outside;
+    if (fences.length){
+      code = fences.join("\n\n");
+      outside = text.replace(/```[A-Za-z0-9_+-]*\s*\n[\s\S]*?```/g, "");
+    } else {
+      outside = text;
+      code = text;
+    }
+    outside = outside.replace(/^(RESUMO|LINGUAGEM|ARQUIVO|CODIGO|CÓDIGO):.*$/gim, "").trim();
+    if (!fences.length) code = outside;
+    code = code.replace(/^\n+/, "").replace(/\s+$/, "");
+    return {resumo:resumo, linguagem:linguagem, arquivo:arquivo,
+            fenceLang:fenceLang, code:code, outside:outside};
+  }
+
+  function codeMeta(parsed, question){
+    function fromText(t){
+      if (/\bapps script\b/.test(t) || /\bgs\b/.test(t)) return {ext:"gs", label:"Apps Script"};
+      if (/\bjavascript\b/.test(t) || /\bnode/.test(t) || /\bjs\b/.test(t)) return {ext:"js", label:"JavaScript"};
+      if (/\btypescript\b/.test(t) || /\bts\b/.test(t)) return {ext:"ts", label:"TypeScript"};
+      if (/\bpython\b/.test(t) || /\bpy\b/.test(t)) return {ext:"py", label:"Python"};
+      if (/\bhtml\b/.test(t)) return {ext:"html", label:"HTML"};
+      if (/\bcss\b/.test(t)) return {ext:"css", label:"CSS"};
+      if (/\bjson\b/.test(t)) return {ext:"json", label:"JSON"};
+      if (/\bsql\b/.test(t)) return {ext:"sql", label:"SQL"};
+      return null;
+    }
+    var hay = norm(((parsed.linguagem || "") + " " + (parsed.fenceLang || "")).replace(/-/g, " "));
+    var meta = fromText(hay) || fromText(norm(question));
+    if (!meta){
+      var c = parsed.code;
+      if (/^\s*<!doctype html/i.test(c) || /^\s*<html[\s>]/i.test(c)) meta = {ext:"html", label:"HTML"};
+      else if (/^\s*(def\s+\w+\s*\(|import\s+\w+|from\s+\w+\s+import|print\s*\()/m.test(c)) meta = {ext:"py", label:"Python"};
+      else if (/\bfunction\s+\w+\s*\(|=>|\bconst\s+\w+\s*=|\blet\s+\w+\s*=/.test(c)) meta = {ext:"js", label:"JavaScript"};
+      else meta = {ext:"txt", label:"Texto"};
+    }
+    if (meta.ext === "txt" && parsed.arquivo){
+      var em = /\.([A-Za-z0-9]+)$/.exec(parsed.arquivo.trim());
+      var byExt = {gs:{ext:"gs",label:"Apps Script"}, js:{ext:"js",label:"JavaScript"},
+                   py:{ext:"py",label:"Python"}, html:{ext:"html",label:"HTML"},
+                   css:{ext:"css",label:"CSS"}, ts:{ext:"ts",label:"TypeScript"},
+                   json:{ext:"json",label:"JSON"}, sql:{ext:"sql",label:"SQL"}};
+      if (em && byExt[em[1].toLowerCase()]) meta = byExt[em[1].toLowerCase()];
+    }
+    return meta;
+  }
+
+  function codeFilename(parsed, meta){
+    var raw = (parsed.arquivo || "").replace(/^.*[\\/]/, "").trim();
+    var base = raw.replace(/\.[A-Za-z0-9]+$/, "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^A-Za-z0-9-_]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+    if (!base) base = "codigo-marques";
+    return base + "." + meta.ext;
+  }
+
+  function setCodeMsg(t, cls){
+    codeMsg.textContent = t || "";
+    codeMsg.className = "code-msg" + (cls ? " " + cls : "");
+  }
+  function openCodeBox(){
+    codeBox.classList.add("open");
+    try{
+      codeBox.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "nearest"
+      });
+    }catch(e){}
+  }
+  function renderLastCode(){
+    if (!lastCode) return;
+    codeFile.textContent = lastCode.filename;
+    codeLang.textContent = lastCode.label + " · " + lastCode.code.split("\n").length + " linhas";
+    codeSummary.textContent = lastCode.summary || "";
+    codeText.textContent = lastCode.code;
+    copyCodeBtn.disabled = false;
+    downloadCodeBtn.disabled = false;
+  }
+
+  copyCodeBtn.addEventListener("click", function(){
+    if (!lastCode) return;
+    function done(ok){
+      setCodeMsg(ok
+        ? "Código copiado ✓ Cola onde precisar, Murilo."
+        : "Não consegui copiar automaticamente — toca e segura no código para selecionar e copiar.",
+        ok ? "ok" : "warn");
+    }
+    function fallback(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = lastCode.code;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(!!ok);
+      }catch(e){ done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastCode.code).then(function(){ done(true); }, fallback);
+    } else fallback();
+  });
+  downloadCodeBtn.addEventListener("click", function(){
+    if (!lastCode) return;
+    try{
+      var blob = new Blob([lastCode.code], {type:"text/plain;charset=utf-8"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = lastCode.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      setCodeMsg("Baixando " + lastCode.filename + "…", "ok");
+    }catch(e){
+      setCodeMsg("Não consegui baixar neste aparelho — usa o botão Copiar código.", "warn");
+    }
+  });
+  closeCodeBtn.addEventListener("click", function(){
+    codeBox.classList.remove("open");
+  });
+
+  function askGeminiCode(question){
+    var key = getKey();
+    setState("thinking");
+    showMarques("Gerando o código, Murilo…");
+    codeFile.textContent = "Gerando…";
+    codeLang.textContent = "Modo código";
+    codeSummary.textContent = "";
+    codeText.textContent = "Escrevendo o código completo…";
+    copyCodeBtn.disabled = true;
+    downloadCodeBtn.disabled = true;
+    setCodeMsg("");
+    openCodeBox();
+
+    /* ajuste do código anterior: manda o código atual junto para ele devolver inteiro */
+    var nq = norm(question)
+      .replace(/^(ei|oi|ola|hey|fala)\s+marques\s+/, "")
+      .replace(/^marques\s+/, "");
+    var prompt = question;
+    if (lastCode && (isCodeAdjustment(nq) ||
+        /^(ajusta|altera|corrige|adiciona|remove|muda|atualiza|melhora|refatora|troca|coloca|tira)\b/.test(nq))){
+      prompt = question + "\n\nCódigo atual para ajustar (devolva o código completo atualizado, num arquivo só):\n" +
+               "```\n" + lastCode.code + "\n```";
+    }
+
+    var body = {
+      systemInstruction:{parts:[{text:
+        "Você é o Marques, assistente da MRL Marques, criado por Murilo Marques Nogueira. " +
+        "O Murilo pediu código. Responda EXATAMENTE neste formato, sem nada antes ou depois:\n" +
+        "RESUMO: <uma frase curta em português do Brasil dizendo o que o código faz, sem símbolos>\n" +
+        "LINGUAGEM: <apps-script, javascript, python, html, css ou texto>\n" +
+        "ARQUIVO: <nome curto sem espaços, com a extensão certa: .gs, .js, .py, .html, .css ou .txt>\n" +
+        "CODIGO:\n```<linguagem>\n<código completo, pronto para usar, num arquivo só>\n```\n" +
+        "Regras: o código tem que vir completo e funcional, nunca cortado, sem reticências nem trechos omitidos. " +
+        "Comentários curtos em português dentro do código quando ajudarem. " +
+        "Se faltar alguma informação (nome da planilha, aba, endereço), use constantes no topo com nomes claros em português e valores de exemplo óbvios. " +
+        "Não explique nada fora do formato."
+      }]},
+      contents:[{role:"user", parts:[{text:prompt}]}],
+      generationConfig:{maxOutputTokens:8192, temperature:0.3}
+    };
+
+    function fail(spoken){
+      if (lastCode){ renderLastCode(); setCodeMsg(""); }
+      else codeBox.classList.remove("open");
+      speak(spoken, activated);
+    }
+
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "x-goog-api-key":key},
+      body: JSON.stringify(body)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return {ok:res.ok, status:res.status, data:data};
+      });
+    }).then(function(r){
+      if (!r.ok){
+        var msg = (r.data && r.data.error && r.data.error.message) || "";
+        if (r.status === 400 || r.status === 403){
+          fail("Murilo, o cérebro recusou a chave e não consegui gerar o código. Confira se ela foi colada inteira no botão Cérebro.");
+          toggleBrain(true);
+          refreshBrainUI("O Google recusou esta chave" + (msg ? ": " + msg : "."), "err");
+        } else if (r.status === 429){
+          fail("Bati no limite gratuito do cérebro por agora, Murilo. Espera um pouco e pede o código de novo.");
+        } else {
+          fail("O cérebro deu erro agora e o código não saiu, Murilo. Tenta de novo em instantes.");
+        }
+        return;
+      }
+      var text = "", finish = "";
+      try{
+        text = r.data.candidates[0].content.parts.map(function(p){ return p.text || ""; }).join("\n").trim();
+        finish = r.data.candidates[0].finishReason || "";
+      }catch(e){}
+      var parsed = parseCodeResponse(text);
+      if (!parsed.code){
+        fail("Não consegui gerar esse código agora, Murilo. Pede de outro jeito, dizendo a linguagem e o que ele tem que fazer.");
+        return;
+      }
+      var meta = codeMeta(parsed, question);
+      var filename = codeFilename(parsed, meta);
+      var resumo = parsed.resumo ||
+        (parsed.outside && parsed.outside.length <= 150 ? parsed.outside : "");
+      resumo = resumo.replace(/\s+/g, " ").trim();
+      if (resumo && !/[.!?]$/.test(resumo)) resumo += ".";
+      var truncated = finish === "MAX_TOKENS";
+
+      lastCode = {code:parsed.code, filename:filename, label:meta.label, summary:resumo};
+      renderLastCode();
+      codePre.scrollTop = 0;
+      codePre.scrollLeft = 0;
+      setCodeMsg(truncated
+        ? "Atenção: o código ficou longo e pode ter cortado no final. Se faltar um pedaço, pede pra eu continuar."
+        : "", truncated ? "warn" : "");
+      openCodeBox();
+
+      /* conversa curta guarda só o resumo, nunca o código inteiro */
+      history.push({role:"user", parts:[{text:question}]});
+      history.push({role:"model", parts:[{text:"[Código gerado e mostrado na tela: " + filename +
+        (resumo ? " — " + resumo : "") + "]"}]});
+      if (history.length > 12) history = history.slice(history.length - 12);
+
+      /* a voz fala só o resumo curto, nunca o código */
+      speak("Código pronto na tela, Murilo." + (resumo ? " " + resumo : "") +
+            (truncated ? " Só confere o final, que ele ficou longo." : ""), activated);
+    }).catch(function(){
+      fail("Sem conexão com o cérebro agora, Murilo. Confere a internet e pede o código de novo.");
+    });
+  }
+
   /* ---------- comandos locais ---------- */
   function norm(s){
     return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
@@ -887,6 +1200,30 @@
       return;
     }
 
+    /* mostrar de novo o código que já está gerado */
+    if (lastCode && /\b(mostra|mostrar|mostre|abre|abrir|abra)\b/.test(n) &&
+        /\b(codigo|script)\b/.test(n) &&
+        !/\b(cria|criar|gera|gerar|novo|outro|outra)\b/.test(n)){
+      renderLastCode();
+      setCodeMsg("");
+      openCodeBox();
+      speak("Tá na tela de novo, Murilo: " + lastCode.filename + ", pronto para copiar ou baixar.", activated);
+      return;
+    }
+
+    /* modo código: criar/enviar código ou script */
+    if (isCodeRequest(n) || (lastCode && isCodeAdjustment(n))){
+      if (!getKey()){
+        speak("O modo código precisa do cérebro conectado, Murilo. " +
+              "Toque no botão Cérebro e cole sua chave gratuita do Gemini, " +
+              "aí eu crio o script e mostro na tela, pronto para copiar ou baixar.", false);
+        toggleBrain(true);
+        return;
+      }
+      askGeminiCode(raw);
+      return;
+    }
+
     /* abrir sistema */
     var sys = findSystem(n);
     var wantsOpen = /\b(abre|abrir|abra|mostra|mostrar|acessa|acessar|entra|entrar|vai para|ir para|leva)\b/.test(n);
@@ -919,7 +1256,8 @@
     /* ajuda */
     if (/(o que voce sabe|o que voce faz|ajuda|comandos|suas funcoes)/.test(n)){
       speak("Posso abrir seus sistemas: orçamentos, agenda do salão, gerenciamento, catálogo, cardápio, ponto, painel da equipe, WhatsApp e GitHub. " +
-            "Também falo as horas e a data. E com o cérebro conectado no botão Cérebro, respondo perguntas abertas.", activated);
+            "Também falo as horas e a data. E com o cérebro conectado no botão Cérebro, respondo perguntas abertas e crio código: " +
+            "pede um script que ele aparece na tela, pronto para copiar ou baixar.", activated);
       return;
     }
     /* status do cérebro */
